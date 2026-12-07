@@ -303,7 +303,7 @@
   <p class="note" id="scenarioLbl" style="margin-top:2px"></p>
   <div class="band">
     <div class="bandcell"><span class="bl">Transaction fee — 6.5% of price + shipping</span><span class="bv neg" id="txnFee"></span></div>
-    <div class="bandcell"><span class="bl">Listing fee — <span class="nowrap">$0.20 × <span id="qtyEcho">1</span> <span id="qtyWord">item</span></span><span class="blsub">$0.20 when you publish (first item) + $0.20 per extra item sold</span></span><span class="bv neg" id="listFee"></span></div>
+    <div class="bandcell"><span class="bl">Listing fee — <span class="nowrap">$0.20 × <span id="qtyEcho">1</span> <span id="qtyWord">item</span></span><span class="blsub">$0.20 when you publish (first item) + $0.20 per extra item sold</span><span class="blsub">Only the extra items are newly charged on this order &mdash; the first item&rsquo;s $0.20 was paid when you published the listing</span></span><span class="bv neg" id="listFee"></span></div>
     <div class="bandcell"><span class="bl">Payment processing — 3% + $0.25 per order</span><span class="bv neg" id="procFee"></span></div>
     <div class="bandcell" id="adsRow"><span class="bl">Offsite Ads fee — <span class="nowrap"><span id="adsRate"></span>% × <span id="adsBase"></span></span><span class="blsub">item price + shipping charged (the order total), capped at $100</span><span class="blsub" id="adsWouldBe" style="display:none">Would be charged if this order came from an ad click</span></span><span class="bv neg" id="adsFee"></span></div>
   </div>
@@ -386,6 +386,7 @@
 
 <section>
   <h2>Fee change log</h2>
+  <p class="log">2026-12-08: Break-even prices now use the rounded fee lines shown on the page, so each one is the lowest whole-cent price that breaks even: stickers (20) ad $1.35 &rarr; $1.34, mug ad $11.82 &rarr; $11.81, jacket (no ad) $61.28 &rarr; $61.27, candle ad $15.82 &rarr; $15.81, furniture ad $134.34 &rarr; $134.33. All other break-even prices unchanged. The listing-fee line now notes that only the extra items are newly charged on this order. Rates unchanged.</p>
   <p class="log">2026-12-08: Profit margins now show as estimates (with ≈) while the carrier cost is missing, matching the break-even prices; a note under the profit cards explains per-item rounding; the $30 example no longer says “you keep”. Rates unchanged.</p>
   <p class="log">2026-12-08: Fee lines now round to the cent before totals are added, break-even prices round up to the cent, and the listing-fee wording was unified with Etsy's own help page (total listing cost $0.20 per item sold). Rates unchanged.</p>
   <p class="log">2026-12-08: Headline no longer promises “what you keep”; while the carrier cost is missing the profit cards show a prompt instead of the inflated estimate (the $0 estimate stays in small print) and break-even prices are marked as estimates; the listing-fee line explains itself; packaging tip added under the profit cards; FAQ now covers selling only part of a listing. Rates unchanged.</p>
@@ -459,13 +460,34 @@ function calc() {
   var feeShareNoAds = buyerPays > 0 ? (feesNoAds / buyerPays * 100) : 0;
   var feeShareAds = buyerPays > 0 ? (feesAds / buyerPays * 100) : 0;
 
-  // Break-even unit price, for each scenario: solve (1 - 0.095 - adsRate) * (P*qty + shipCharged)
-  //   - 0.25 - 0.20*qty - (cost*qty + shipCost) = 0, then round UP to the cent.
+  // Break-even unit price, for each scenario: the lowest whole-cent price
+  // at which the profit worked out from the rounded fee lines shown on the
+  // page is not negative. The fee lines are rounded to the cent first, so
+  // the exact (unrounded) solution can sit a cent above the price that
+  // already breaks even on the numbers the seller actually sees.
+  function profitAt(p, rate) {
+    var it = r2(p * qty);
+    var bp = r2(it + shipCharged);
+    var tf = r2(0.065 * bp);
+    var lf = r2(0.20 * qty);
+    var pf = r2(0.03 * bp + 0.25);
+    var af = r2(Math.min(rate / 100 * bp, 100));
+    var fees = r2(tf + lf + pf + af);
+    return r2(r2(bp - fees) - totalCost);
+  }
   function breakeven(rate) {
     var varRate = 0.065 + 0.03 + rate / 100;
     var fixed = 0.25 + 0.20 * qty + totalCost;
     var be = (1 - varRate) > 0 ? (fixed / (1 - varRate) - shipCharged) / qty : 0;
     if (be <= 0) return 0;
+    // Start a few cents below the exact solution — rounding the fee lines
+    // can only move the break-even point down by a couple of cents — then
+    // step up one cent at a time until the profit is not negative.
+    var p = Math.max(0, Math.floor(be * 100) / 100 - 0.05);
+    for (var i = 0; i < 50; i++) {
+      if (profitAt(p, rate) >= 0) return r2(p);
+      p = r2(p + 0.01);
+    }
     return ceilCent(be);
   }
   var beNoAds = breakeven(0);
@@ -585,7 +607,7 @@ function calc() {
   } else {
     beScope.style.display = "none";
   }
-  document.getElementById("beNote").textContent = "Break-even (most orders, no ad) " + money(beNoAds) + " — the buyer would actually pay " + money(beNoAds * qty + shipCharged) + " in total (price + shipping charged) to break even. Break-even (if from an ad click, " + adsTier + "%) " + money(beAds) + " — the buyer would pay " + money(beAds * qty + shipCharged) + " in total. Both assume: item cost " + money(cost) + " per item, you pay the carrier " + (shipCostEmpty ? "not entered" : money(shipCost)) + ", " + money(shipCharged) + " shipping charged to the buyer, quantity " + qty + ", a $0.20 listing fee per item and the $0.25 per-order processing charge. Break-even prices are rounded up to the cent, so pricing at the break-even price covers your costs.";
+  document.getElementById("beNote").textContent = "Break-even (most orders, no ad) " + money(beNoAds) + " — the buyer would actually pay " + money(beNoAds * qty + shipCharged) + " in total (price + shipping charged) to break even. Break-even (if from an ad click, " + adsTier + "%) " + money(beAds) + " — the buyer would pay " + money(beAds * qty + shipCharged) + " in total. Both assume: item cost " + money(cost) + " per item, you pay the carrier " + (shipCostEmpty ? "not entered" : money(shipCost)) + ", " + money(shipCharged) + " shipping charged to the buyer, quantity " + qty + ", a $0.20 listing fee per item and the $0.25 per-order processing charge. Break-even prices are the lowest whole-cent prices that break even, worked out from the fee lines shown on this page.";
 
   lastSummary = "Etsy fee calculator — this order\n"
     + "Item: " + money(price) + " × " + qty + " · Shipping charged: " + money(shipCharged) + " · Buyer pays: " + money(buyerPays) + "\n"
