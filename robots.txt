@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://etsy-fee-calculator.vercel.app/sitemap.xml
+Sitemap: https://etsy-fee-calculator-two.vercel.app/sitemap.xml
