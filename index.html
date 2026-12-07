@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="_TzJS8R0X5cdqI3E9GhXv39p3ehD7FemOH0FxWCYoy4" />
-<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
@@ -57,13 +59,13 @@
     --cream-line: rgba(250, 245, 236, 0.55);
   }
   body { font-family: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.65; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px 64px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px 64px; }
   a { color: var(--clay); }
 
-  /* Top bar: stall badge + wordmark */
+  /* Top bar: awning icon + wordmark set in type, not in the image */
   .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 14px; border-bottom: 2px dashed var(--clay-soft); }
   .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
-  .brand img { width: 42px; height: 42px; border-radius: 12px; border: 2px dashed var(--clay-soft); display: block; }
+  .brand img { width: 40px; height: 40px; display: block; }
   .brand span { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--ink); line-height: 1.15; }
   .navlinks { display: flex; gap: 18px; }
   .navlinks a { font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
@@ -73,13 +75,14 @@
   .signboard { margin-top: 30px; background: var(--clay); border-radius: 20px; padding: 32px 26px 28px; text-align: center; position: relative; }
   .signboard::before { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--cream-line); border-radius: 13px; pointer-events: none; }
   .signboard h1 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 2.1rem; line-height: 1.2; color: var(--cream); }
-  .intro { text-align: center; color: var(--ink); margin-top: 20px; font-size: 1.05rem; }
+  .intro { text-align: center; color: var(--ink); margin-top: 20px; font-size: 1.05rem; max-width: 720px; margin-left: auto; margin-right: auto; }
   .motif { display: flex; align-items: center; gap: 14px; color: var(--clay); margin: 20px 0 2px; }
   .motif .dash { flex: 1; border-top: 2px dashed var(--clay-soft); }
   .motif svg { width: 26px; height: 26px; flex: none; }
 
-  /* Tool panel: stitched edge, no nested cards */
-  .panel { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 26px 24px; margin-top: 24px; }
+  /* Tool zone: calculator left, receipt right — wide, not stacked */
+  .toolgrid { display: grid; grid-template-columns: 5fr 7fr; gap: 24px; margin-top: 24px; align-items: start; }
+  .panel { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 26px 24px; }
   h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 6px; }
   .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
@@ -94,8 +97,8 @@
   button:hover { background: var(--clay-deep); }
   button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 
-  /* Receipt: dashed rows, hanging price tag with the keep amount */
-  .receipt { display: none; background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 10px 24px 24px; margin-top: 28px; }
+  /* Receipt: hanging price tag, then a horizontal fee band, then totals */
+  .receipt { display: none; background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 10px 24px 24px; }
   .receipt.show { display: block; }
   .string { display: block; width: 0; height: 24px; margin: 0 auto; border-left: 2px dashed var(--clay-soft); }
   .tagwrap { text-align: center; transform-origin: top center; animation: sway 7s ease-in-out infinite; margin-bottom: 18px; }
@@ -105,6 +108,20 @@
   .tag .hole { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); width: 11px; height: 11px; border-radius: 50%; background: var(--clay); }
   .tag .amt { font-family: "Fraunces", Georgia, serif; font-size: 2.4rem; font-weight: 700; color: var(--green); line-height: 1.1; }
   .tag .lbl { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
+  .band { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px dashed var(--clay-soft); border-bottom: 2px dashed var(--clay-soft); margin-bottom: 6px; }
+  .bandcell { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px 8px; }
+  .bandcell + .bandcell { border-left: 2px dashed var(--clay-soft); }
+  .bandcell .bl { font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
+  .bandcell .bv { font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+  .bandcell .neg { color: var(--clay); }
+  .totals { display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 0 4px; }
+  .totalcell { text-align: center; padding: 2px 8px; }
+  .totalcell + .totalcell { border-left: 2px dashed var(--clay-soft); }
+  .totalcell .tv { font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+  #profit { font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; font-weight: 700; }
+  .totalcell .neg { color: var(--clay); }
+  .totalcell .pos { color: var(--green); }
+  .totalcell .tk { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
   .row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px dashed var(--clay-soft); font-size: 0.98rem; }
   .row.total { font-weight: 700; border-bottom: 0; }
   .row .neg { color: var(--clay); }
@@ -116,28 +133,49 @@
   .stat .k { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
   .note { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
 
-  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-  th, td { text-align: left; padding: 10px 4px; vertical-align: top; }
-  th { font-family: "Fraunces", Georgia, serif; font-weight: 600; color: var(--ink); font-size: 0.95rem; border-bottom: 2px solid var(--clay); }
+  /* Three columns across: fee card / worked example / seller story */
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 44px; align-items: start; }
+  .triocard { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 24px 22px; scroll-margin-top: 12px; }
+  .triocard h2 { font-size: 1.25rem; margin-bottom: 12px; }
+  .triocard p, .triocard li { font-size: 0.95rem; }
+  .triocard ul, .triocard ol { padding-left: 20px; }
+  .triocard li { margin-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 8px 4px; vertical-align: top; }
+  th { font-family: "Fraunces", Georgia, serif; font-weight: 600; color: var(--ink); font-size: 0.92rem; border-bottom: 2px solid var(--clay); }
   td { border-bottom: 1px dashed var(--clay-soft); }
+
   section { margin-top: 44px; scroll-margin-top: 12px; }
   section h2 { font-family: "Fraunces", Georgia, serif; font-size: 1.35rem; margin-bottom: 10px; }
   section p, section li { color: var(--ink); }
-  section ul, section ol { padding-left: 20px; }
-  section li { margin-bottom: 6px; }
-  details { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 16px 18px; margin-bottom: 12px; }
+  .faqgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  details { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 16px 18px; }
   summary { font-family: "Fraunces", Georgia, serif; font-weight: 600; cursor: pointer; }
   details p { margin-top: 8px; color: var(--ink); }
+  .bottomstrip { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 44px; }
+  .bottomstrip section { margin-top: 0; }
   .log { font-size: 0.92rem; color: var(--muted); }
   footer { margin-top: 48px; padding-top: 26px; border-top: 2px dashed var(--clay-soft); text-align: center; font-size: 0.85rem; color: var(--muted); }
-  .footlogo img { width: 200px; height: auto; display: block; margin: 0 auto 18px; border-radius: 20px; border: 2px dashed var(--clay-soft); }
+  .footlogo img { width: 64px; height: 64px; display: block; margin: 0 auto 14px; }
   @media (prefers-reduced-motion: reduce) {
     .tagwrap { animation: none; }
+  }
+  @media (max-width: 900px) {
+    .toolgrid { grid-template-columns: 1fr; }
+    .trio { grid-template-columns: 1fr; }
+    .faqgrid { grid-template-columns: 1fr; }
+    .bottomstrip { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .signboard h1 { font-size: 1.6rem; }
     .navlinks { display: none; }
     .grid { grid-template-columns: 1fr; }
+    .band { grid-template-columns: 1fr 1fr; }
+    .bandcell:nth-child(3) { border-left: 0; }
+    .bandcell { border-top: 2px dashed var(--clay-soft); }
+    .bandcell:nth-child(-n+2) { border-top: 0; }
+    .totals { grid-template-columns: 1fr; }
+    .totalcell + .totalcell { border-left: 0; border-top: 2px dashed var(--clay-soft); padding-top: 10px; margin-top: 8px; }
     .stats { grid-template-columns: 1fr; }
     .stat + .stat { border-left: 0; border-top: 2px dashed var(--clay-soft); padding-top: 12px; margin-top: 10px; }
     .panel, .receipt { padding-left: 18px; padding-right: 18px; }
@@ -151,7 +189,7 @@
 
 <nav class="topbar">
   <a class="brand" href="#top">
-    <img src="/assets/favicon.png" alt="Etsy Fee Calculator logo" width="42" height="42">
+    <img src="/assets/icon.png" alt="" width="40" height="40">
     <span>Etsy Fee Calculator</span>
   </a>
   <div class="navlinks">
@@ -174,6 +212,7 @@
   <span class="dash"></span>
 </div>
 
+<div class="toolgrid">
 <div class="panel" id="calculator">
   <h2>Your sale</h2>
   <p class="sub">US Etsy Payments rates. Rates last checked 2026-12-07.</p>
@@ -219,15 +258,19 @@
       <div class="lbl" id="keepLbl">you keep on this sale, before product &amp; shipping costs</div>
     </div></div>
   </div>
-  <div class="row"><span>Buyer pays (items + shipping)</span><span id="buyerPays"></span></div>
-  <div class="row"><span>Transaction fee — 6.5% of price + shipping</span><span class="neg" id="txnFee"></span></div>
-  <div class="row"><span>Listing fee — $0.20 × <span id="qtyEcho">1</span> item</span><span class="neg" id="listFee"></span></div>
-  <div class="row"><span>Payment processing — 3% + $0.25 per order</span><span class="neg" id="procFee"></span></div>
-  <div class="row" id="adsRow" style="display:none"><span>Offsite Ads fee — <span id="adsRate"></span>% of order total (capped at $100)</span><span class="neg" id="adsFee"></span></div>
-  <div class="row total"><span>Total Etsy fees</span><span class="neg" id="totalFees"></span></div>
+  <div class="band">
+    <div class="bandcell"><span class="bl">Transaction fee — 6.5% of price + shipping</span><span class="bv neg" id="txnFee"></span></div>
+    <div class="bandcell"><span class="bl">Listing fee — $0.20 × <span id="qtyEcho">1</span> item</span><span class="bv neg" id="listFee"></span></div>
+    <div class="bandcell"><span class="bl">Payment processing — 3% + $0.25 per order</span><span class="bv neg" id="procFee"></span></div>
+    <div class="bandcell" id="adsRow" style="display:none"><span class="bl">Offsite Ads fee — <span id="adsRate"></span>% of order total (capped at $100)</span><span class="bv neg" id="adsFee"></span></div>
+  </div>
+  <div class="totals">
+    <div class="totalcell"><div class="tv" id="buyerPays"></div><div class="tk">Buyer pays (items + shipping)</div></div>
+    <div class="totalcell"><div class="tv neg" id="totalFees"></div><div class="tk">Total Etsy fees</div></div>
+    <div class="totalcell"><div class="tv pos" id="profit"></div><div class="tk">Net profit</div></div>
+  </div>
   <div class="row"><span>Your product cost</span><span class="neg" id="costLine"></span></div>
   <div class="row"><span>Shipping you pay the carrier</span><span class="neg" id="shipCostLine"></span></div>
-  <div class="row total"><span>Net profit</span><span id="profit"></span></div>
   <div class="stats">
     <div class="stat"><div class="v" id="margin">—</div><div class="k">Net profit margin</div></div>
     <div class="stat"><div class="v" id="feeShare">—</div><div class="k">Etsy fees as % of sale</div></div>
@@ -235,8 +278,10 @@
   </div>
   <p class="note">Fees are calculated on the item price plus the shipping you charge the buyer — that is how Etsy charges them. Sales tax collected by Etsy is not included: in the US the transaction fee is not charged on sales tax. Figures are estimates from Etsy's published rates; Etsy can change fees at any time.</p>
 </section>
+</div>
 
-<section id="fees">
+<div class="trio">
+<article class="triocard" id="fees">
   <h2>Etsy fees in 2026 — the full table</h2>
   <table>
     <thead><tr><th>Fee</th><th>Rate</th><th>Charged on</th></tr></thead>
@@ -248,9 +293,9 @@
     </tbody>
   </table>
   <p class="note">Rates last checked 2026-12-07 against Etsy's Fees &amp; Payments Policy and Etsy's Offsite Ads help page. Payment processing rates differ outside the US (for example 4% + £0.20 in the UK). Small regulatory fees may apply in some countries — check the policy page before relying on a figure.</p>
-</section>
+</article>
 
-<section id="example">
+<article class="triocard" id="example">
   <h2>Worked example: a $30 sale</h2>
   <p>Item price $30.00, no shipping charged, no Offsite Ads, one item:</p>
   <ul>
@@ -260,18 +305,29 @@
     <li>Total fees: <strong>$3.30</strong> — you keep <strong>$26.70</strong> before your own costs.</li>
   </ul>
   <p style="margin-top:10px">Same item, but the sale came through an Offsite Ad at 12%: add $6.00 (12% × $50.00 on a $50.00 item — see the calculator) and the fees jump. On a $50.00 item with a 12% Offsite Ads fee: $3.25 + $0.20 + $1.75 + $6.00 = $11.20 in fees, you keep $38.80.</p>
-</section>
+</article>
+
+<article class="triocard" id="story">
+  <h2>One sale, from the seller's side</h2>
+  <p>Picture a seller listing a handmade mug at $30, charging no shipping, and the sale does not come from an Offsite Ad. Etsy takes $1.95 + $0.20 + $1.15 — $3.30 in fees — and the seller keeps $26.70 before the cost of the mug and the box it ships in.</p>
+  <p style="margin-top:10px">Now the same kind of sale comes through an Offsite Ad at 12% on a $50 item. The fees are $11.20 and the seller keeps $38.80. The price went up $20, but the fees more than tripled — that is the Offsite Ads cut doing its work.</p>
+  <p style="margin-top:10px">Same numbers as the worked example. The difference is the point of view: from behind the stall counter, the question is never what Etsy charges, it is what is left for the work itself.</p>
+</article>
+</div>
 
 <section id="faq">
   <h2>Frequently asked questions</h2>
+  <div class="faqgrid">
   <details><summary>What fees does Etsy charge sellers in 2026?</summary><p>Four fees on a standard US sale: a $0.20 listing fee per item, a 6.5% transaction fee on the item price plus shipping charged, a payment processing fee of 3% + $0.25 per order, and an Offsite Ads fee of 15% (or 12% for shops that made $10,000 or more in the last 365 days) only on orders attributed to an Offsite Ad, capped at $100 per order.</p></details>
   <details><summary>Is the 6.5% transaction fee charged on shipping too?</summary><p>Yes. Etsy's 6.5% transaction fee applies to the item price plus the shipping you charge the buyer (and gift wrap). The 3% payment processing fee applies to the total order amount as well. That is why free shipping is not really free — it raises the fee base, and you still pay the carrier.</p></details>
   <details><summary>How much does Etsy take from a $30 sale?</summary><p>On a $30 item with no shipping charged and no Offsite Ads: $1.95 transaction fee (6.5%), $0.20 listing fee and $1.15 payment processing (3% + $0.25), a total of $3.30 in fees. You keep $26.70 before your product and shipping costs.</p></details>
   <details><summary>What is the Etsy Offsite Ads fee, 12% or 15%?</summary><p>Shops that have always made less than $10,000 in any consecutive 365-day period pay 15% on orders attributed to an Offsite Ad and can opt out. Shops that made $10,000 or more pay a discounted 12% and must participate for the life of the shop. The fee is capped at $100 per order and only applies when an ad click leads to a sale within 30 days.</p></details>
   <details><summary>Do I pay the $0.20 listing fee if my item does not sell?</summary><p>Yes. The $0.20 listing fee is charged when you publish a listing and again every four months if it does not sell, and again each time a listing sells and renews. A separate $0.20 is charged for each extra item in a multi-quantity order.</p></details>
   <details><summary>How do I price an item so I do not lose money on Etsy?</summary><p>Work backwards from your costs. Enter your item cost and shipping cost in the calculator and it shows your break-even price — the lowest price at which the sale covers all Etsy fees and your costs. Price above it, and the gap is your profit.</p></details>
+  </div>
 </section>
 
+<div class="bottomstrip">
 <section>
   <h2>Fee change log</h2>
   <p class="log">2026-12-07: Calculator launched using Etsy's current published rates (6.5% transaction, $0.20 listing, 3% + $0.25 US payment processing, Offsite Ads 15% / 12% capped at $100). Rates are re-checked monthly; any change will be logged here.</p>
@@ -281,9 +337,10 @@
   <h2>Seller tools</h2>
   <p>More free tools for Etsy sellers are on the way — bookkeeping checklists, pricing worksheets and shipping comparisons. This page will link them here as they launch.</p>
 </section>
+</div>
 
 <footer>
-  <div class="footlogo"><img src="/assets/logo.png" alt="Etsy Fee Calculator — a handmade market stall" width="200" height="133"></div>
+  <div class="footlogo"><img src="/assets/icon.png" alt="Etsy Fee Calculator — a handmade market stall awning" width="64" height="64"></div>
   <p>Etsy Fee Calculator — a free tool for Etsy sellers. Not affiliated with or endorsed by Etsy, Inc. Figures are estimates from Etsy's published fee rates, last checked 2026-12-07; Etsy can change its fees at any time. This is not financial or tax advice.</p>
 </footer>
 
