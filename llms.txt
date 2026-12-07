@@ -1,0 +1,7 @@
+# Etsy Fee Calculator
+
+> Free Etsy fee calculator: enter your price and shipping, see every Etsy fee line by line, and find out exactly how much you keep on each sale. No signup.
+
+- Transaction fee 6.5% (price + shipping) · Listing fee $0.20/item · Payment processing 3% + $0.25/order · Offsite Ads 15%/12% (capped $100)
+- Rates last checked 2026-12-07: https://etsy-fee-calculator.vercel.app/
+- Also on this site: fee table, worked $30 example, FAQ, fee change log
