@@ -36,11 +36,11 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "What fees does Etsy charge sellers in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Four fees on a standard US sale: a $0.20 listing fee per item, a 6.5% transaction fee on the item price plus shipping charged, a payment processing fee of 3% + $0.25 per order, and an Offsite Ads fee of 15% (or 12% for shops that made $10,000 or more in any consecutive 365-day period) only on orders attributed to an Offsite Ad, capped at $100 per order." } },
+    { "@type": "Question", "name": "What fees does Etsy charge sellers in 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Four fees on a standard US sale: a $0.20 listing fee per item, a 6.5% transaction fee on the item price plus shipping charged, a payment processing fee of 3% + $0.25 per order, and an Offsite Ads fee of 15% (or 12% for shops that made $10,000 or more in any consecutive 365-day period) only on orders attributed to an Offsite Ad, capped at $100 per order. The Offsite Ads fee is a percentage of the full order total — the item price plus the shipping you charge the buyer." } },
     { "@type": "Question", "name": "Is the 6.5% transaction fee charged on shipping too?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Etsy's 6.5% transaction fee applies to the item price plus the shipping you charge the buyer (and gift wrap). The 3% payment processing fee applies to the total order amount as well. That is why free shipping is not really free — it raises the fee base." } },
     { "@type": "Question", "name": "How much does Etsy take from a $30 sale?", "acceptedAnswer": { "@type": "Answer", "text": "On a $30 item with no shipping charged and no Offsite Ads: $1.95 transaction fee (6.5%), $0.20 listing fee and $1.15 payment processing (3% + $0.25), a total of $3.30 in fees. You keep $26.70 before your product and shipping costs." } },
-    { "@type": "Question", "name": "What is the Etsy Offsite Ads fee, 12% or 15%?", "acceptedAnswer": { "@type": "Answer", "text": "Shops that have always made less than $10,000 in any consecutive 365-day period pay 15% on orders attributed to an Offsite Ad and can opt out. Shops that made $10,000 or more pay a discounted 12% and must participate for the life of the shop. The fee is capped at $100 per order and only applies when an ad click leads to a sale within 30 days." } },
-    { "@type": "Question", "name": "Do I pay the $0.20 listing fee if my item does not sell?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The $0.20 listing fee is charged when you publish a listing and again every four months if it does not sell, and again each time a listing sells and renews. A separate $0.20 is charged for each extra item in a multi-quantity order." } },
+    { "@type": "Question", "name": "What is the Etsy Offsite Ads fee, 12% or 15%?", "acceptedAnswer": { "@type": "Answer", "text": "Shops that have always made less than $10,000 in any consecutive 365-day period pay 15% on orders attributed to an Offsite Ad and can opt out. Shops that made $10,000 or more pay a discounted 12% and must participate for the life of the shop. The fee is a percentage of the full order total — the item price plus the shipping you charge the buyer — so shipping is included in the fee base. The fee is capped at $100 per order and only applies when an ad click leads to a sale within 30 days." } },
+    { "@type": "Question", "name": "Do I pay the $0.20 listing fee if my item does not sell?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The $0.20 listing fee is charged when you publish a listing, and again every four months if it does not sell. When items sell, the total listing cost is $0.20 per item sold: $0.20 was paid when the listing was created (that covers the first item), and $0.20 is charged for each extra item in the order. Etsy's own example: list 10 bowls and sell all 10, and the listing fees total $2.00 ($0.20 at listing plus $1.80 for the nine extra items). This calculator counts that full $0.20 per item, including the part paid when the listing was created. If the listing still has items left after an order, Etsy charges a $0.20 renewal fee when it sells again." } },
     { "@type": "Question", "name": "How do I price an item so I do not lose money on Etsy?", "acceptedAnswer": { "@type": "Answer", "text": "Work backwards from your costs. Enter your item cost and shipping cost in the calculator and it shows your break-even price — the lowest price at which the sale covers all Etsy fees and your costs. Price above it to make a profit — but the gap between your price and the break-even price is not your profit, because the fees grow as the price grows. Profit is price minus fees minus your costs; use the calculator to see the real number." } }
   ]
 }
@@ -101,22 +101,31 @@
   .receipt { display: none; background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 24px; }
   .receipt.show { display: block; }
   .receipt h3 { font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; margin: 22px 0 2px; }
+  .verdict { font-size: 1.05rem; font-weight: 700; background: var(--cream); border: 2px solid var(--green); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; line-height: 1.5; }
   .profitcards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .pcard { background: var(--cream); border: 2px solid var(--clay-soft); border-radius: 16px; padding: 18px 16px 14px; text-align: center; }
   .pcard.active { border-color: var(--green); box-shadow: 0 0 0 2px rgba(76, 100, 68, 0.25); }
+  .pcard.est { opacity: 0.8; }
+  .pcard.est .pc-amt { color: var(--muted); }
   .pc-k { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.02rem; line-height: 1.3; }
   .pc-amt { font-family: "Fraunces", Georgia, serif; font-size: 2.2rem; font-weight: 700; color: var(--green); line-height: 1.15; margin-top: 6px; }
   .pc-amt.neg { color: var(--clay); }
   .pc-lbl { color: var(--muted); font-size: 0.88rem; margin-top: 4px; line-height: 1.45; }
   .pc-sub { font-size: 0.9rem; font-weight: 700; margin-top: 6px; }
+  .pc-est { display: none; margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--clay); }
+  .pcard.est .pc-est { display: block; }
   .pc-badge { display: none; margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--green); }
   .pcard.active .pc-badge { display: block; }
   .copybtn { display: block; width: 100%; margin-top: 16px; padding: 11px; font-size: 0.98rem; font-weight: 700; font-family: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--clay); border-radius: 20px; cursor: pointer; }
   .copybtn:hover { background: var(--clay-faint); }
+  .copywrap { margin-top: 10px; }
+  .copywrap summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; }
+  .copywrap pre { white-space: pre-wrap; word-wrap: break-word; font-family: inherit; font-size: 0.85rem; background: var(--cream); border: 1.5px dashed var(--clay-soft); border-radius: 12px; padding: 12px; margin-top: 8px; line-height: 1.55; }
   .blsub { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
   .band { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px dashed var(--clay-soft); border-bottom: 2px dashed var(--clay-soft); margin-bottom: 6px; }
   .bandcell { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 14px 8px; }
   .bandcell + .bandcell { border-left: 2px dashed var(--clay-soft); }
+  .bandcell.dim { opacity: 0.55; }
   .bandcell .bl { font-size: 0.82rem; color: var(--muted); line-height: 1.35; }
   .nowrap { white-space: nowrap; }
   .bandcell .bv { font-family: "Fraunces", Georgia, serif; font-size: 1.15rem; font-weight: 700; }
@@ -129,6 +138,7 @@
   .totalcell .neg { color: var(--clay); }
   .totalcell .pos { color: var(--green); }
   .totalcell .tk { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .totalcell .tkalt { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
   .row { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px dashed var(--clay-soft); font-size: 0.98rem; }
   .row.total { font-weight: 700; border-bottom: 0; }
   .row .neg { color: var(--clay); }
@@ -138,6 +148,7 @@
   .stat + .stat { border-left: 2px dashed var(--clay-soft); }
   .stat .v { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; font-weight: 700; }
   .stat .k { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .bebadge { display: none; font-size: 0.8rem; font-weight: 700; color: var(--green); }
   .note { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
   .note.warn { color: var(--clay); font-weight: 700; }
   .fieldhint { font-size: 0.82rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
@@ -206,7 +217,7 @@
 <header class="signboard">
   <h1>Etsy Fee Calculator</h1>
 </header>
-<p class="intro">Enter your price and shipping. See every Etsy fee line by line — and exactly how much you keep on each sale. US Etsy Payments rates. Free, no signup, nothing is sent anywhere.</p>
+<p class="intro">Enter your price and shipping. See every Etsy fee line by line — and what is left after Etsy fees on each sale. US Etsy Payments rates. Free, no signup, nothing is sent anywhere.</p>
 <div class="motif" aria-hidden="true">
   <span class="dash"></span>
   <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><path d="M7 13c5-3 9 4 14 1M7 21c5-3 9 4 14 1M12 6c2 4-3 7 0 11"/></svg>
@@ -218,7 +229,7 @@
 <div class="toolgrid">
 <div class="panel" id="calculator">
   <h2>Your sale</h2>
-  <p class="sub">US Etsy Payments rates. Rates last checked 2026-12-07.</p>
+  <p class="sub">US Etsy Payments rates — payment processing is 3% + $0.25 in the US and different elsewhere (for example 4% + £0.20 in the UK). Rates last checked 2026-12-07.</p>
   <div class="grid">
     <div>
       <label for="price">Item price (USD)</label>
@@ -243,10 +254,10 @@
     </div>
     <div style="grid-column:1 / -1">
       <label for="adsTier">Your Offsite Ads rate</label>
-      <p class="fieldhint" style="margin:0 0 6px">Under $10,000 in shop revenue: 15%, and you can opt out. $10,000 or more: 12%, and Offsite Ads are required for the life of your shop.</p>
+      <p style="margin:0 0 6px;font-size:1rem">Under $10,000 in shop revenue in any consecutive 365-day period: 15%, and you can opt out. $10,000 or more: 12%, and Offsite Ads are required for the life of your shop.</p>
       <select id="adsTier">
-        <option value="15" selected>15% — under $10,000 in shop revenue in any consecutive 365-day period</option>
-        <option value="12">12% — $10,000 or more in shop revenue in any consecutive 365-day period</option>
+        <option value="15" selected>15% — under $10,000 in shop revenue</option>
+        <option value="12">12% — $10,000 or more in shop revenue</option>
       </select>
     </div>
     <div style="grid-column:1 / -1">
@@ -262,46 +273,52 @@
 </div>
 
 <section class="receipt" id="results" aria-live="polite">
+  <p class="note warn" id="shipWarnTop" style="display:none;margin-top:0">You have not entered what you pay the carrier — the profits below assume $0 carrier cost, so they are higher than the real ones. Enter your carrier cost to see the real number.</p>
+  <p class="verdict" id="mainVerdict"></p>
   <div class="profitcards">
     <div class="pcard" id="cardNoAds">
       <div class="pc-k">Most orders — not from an ad</div>
       <div class="pc-amt" id="profitNoAds">$26.70</div>
-      <div class="pc-lbl">profit after Etsy fees and the costs you entered</div>
+      <div class="pc-lbl">profit after Etsy fees and the costs you entered — packaging and your time not deducted yet</div>
       <div class="pc-sub" id="perItemNoAds"></div>
+      <div class="pc-est">Not final — carrier cost not entered</div>
       <div class="pc-badge">&#8592; This order</div>
     </div>
     <div class="pcard" id="cardAds">
       <div class="pc-k">If this order came from an ad click</div>
       <div class="pc-amt" id="profitAds">$26.70</div>
-      <div class="pc-lbl">profit after Etsy fees and the costs you entered</div>
+      <div class="pc-lbl">profit after Etsy fees and the costs you entered — packaging and your time not deducted yet</div>
       <div class="pc-sub" id="perItemAds"></div>
+      <div class="pc-est">Not final — carrier cost not entered</div>
       <div class="pc-badge">&#8592; This order</div>
     </div>
   </div>
-  <p class="note warn" id="shipWarnTop" style="display:none">You have not entered what you pay the carrier — the profits above will be higher than they really are. Enter your carrier cost to see the real number.</p>
   <p class="note" style="margin-top:10px">Not included in either profit: Etsy Ads, listing renewal every 4 months, regulatory fees and tax. Packaging and your time are not deducted yet — <a href="#notincluded">see what this calculator leaves out</a>.</p>
   <p class="note" id="adsWorth" style="display:none"></p>
   <button type="button" class="copybtn" id="copyBtn">Copy results</button>
+  <details class="copywrap" id="copyWrap"><summary>See exactly what gets copied</summary><pre id="copyPreview"></pre></details>
   <h3>Fee breakdown for this order</h3>
   <p class="note" id="scenarioLbl" style="margin-top:2px"></p>
   <div class="band">
     <div class="bandcell"><span class="bl">Transaction fee — 6.5% of price + shipping</span><span class="bv neg" id="txnFee"></span></div>
     <div class="bandcell"><span class="bl">Listing fee — <span class="nowrap">$0.20 × <span id="qtyEcho">1</span> <span id="qtyWord">item</span></span><span class="blsub">$0.20 per item sold</span></span><span class="bv neg" id="listFee"></span></div>
     <div class="bandcell"><span class="bl">Payment processing — 3% + $0.25 per order</span><span class="bv neg" id="procFee"></span></div>
-    <div class="bandcell" id="adsRow" style="display:none"><span class="bl">Offsite Ads fee — <span class="nowrap"><span id="adsRate"></span>% × <span id="adsBase"></span></span><span class="blsub">item price + shipping charged, capped at $100</span></span><span class="bv neg" id="adsFee"></span></div>
+    <div class="bandcell" id="adsRow"><span class="bl">Offsite Ads fee — <span class="nowrap"><span id="adsRate"></span>% × <span id="adsBase"></span></span><span class="blsub">item price + shipping charged (the order total), capped at $100</span><span class="blsub" id="adsWouldBe" style="display:none">Would be charged if this order came from an ad click</span></span><span class="bv neg" id="adsFee"></span></div>
   </div>
-  <p class="note">Listing fee rule: Etsy charges $0.20 for each item sold in a multi-quantity order — the first item's $0.20 was paid when you listed it, and each extra quantity adds $0.20 when it sells. (<a href="https://help.etsy.com/hc/en-us/articles/360000344908-Fees-and-Listing-Multiple-Quantities" target="_blank" rel="noopener">Etsy Help: Fees and Listing Multiple Quantities</a>)</p>
+  <p class="note" id="capNote" style="display:none"></p>
+  <p class="note">All figures are rounded to the cent, and each total is the sum of the rounded fee lines above — check them with a pocket calculator.</p>
+  <p class="note">Listing fee: $0.20 for each item in this order. Etsy charges $0.20 when the listing is created (that covers the first item) and $0.20 for each extra item when it sells — selling 10 items costs $2.00 in listing fees in total ($0.20 + 9 × $0.20). This calculator counts the full $0.20-per-item listing cost of the items in this order, including the part already paid when the listing was created. If the listing still has items left after this order, Etsy charges a $0.20 renewal fee when it sells again. (<a href="https://help.etsy.com/hc/en-us/articles/360000344908-Fees-and-Listing-Multiple-Quantities" target="_blank" rel="noopener">Etsy Help: Fees and Listing Multiple Quantities</a>)</p>
   <div class="totals">
     <div class="totalcell"><div class="tv" id="buyerPays"></div><div class="tk">Buyer pays (items + shipping)</div></div>
-    <div class="totalcell"><div class="tv neg" id="totalFees"></div><div class="tk">Total Etsy fees</div></div>
-    <div class="totalcell"><div class="tv pos" id="keepCell"></div><div class="tk">You keep — after Etsy fees, before your product &amp; carrier costs</div></div>
+    <div class="totalcell"><div class="tv neg" id="totalFees"></div><div class="tk" id="totalFeesLbl">Total Etsy fees</div><div class="tkalt" id="totalFeesAlt"></div></div>
+    <div class="totalcell"><div class="tv pos" id="keepCell"></div><div class="tk">Left after Etsy fees — before your product &amp; carrier costs. This is not your profit.</div><div class="tkalt" id="keepAlt"></div></div>
   </div>
   <div class="row"><span>Your product cost</span><span class="neg" id="costLine"></span></div>
   <div class="row"><span>Shipping you pay the carrier</span><span class="neg" id="shipCostLine"></span></div>
   <div class="stats">
-    <div class="stat"><div class="v" id="margin">—</div><div class="k" id="marginLbl">Net profit margin</div></div>
-    <div class="stat"><div class="v" id="feeShare">—</div><div class="k" id="feeShareLbl">Etsy fees as % of what the buyer pays</div></div>
-    <div class="stat"><div class="v" id="breakevenNoAds" style="font-size:1.05rem">—</div><div class="k">Break-even price per item — most orders (no ad)</div><div class="v" id="breakevenAds" style="font-size:1.05rem;margin-top:10px">—</div><div class="k">Break-even price per item — if from an ad click</div></div>
+    <div class="stat"><div class="v" id="margin">—</div><div class="k" id="marginLbl">Profit margin</div><div class="k" id="marginAlt"></div></div>
+    <div class="stat"><div class="v" id="feeShare">—</div><div class="k" id="feeShareLbl">Etsy fees as % of what the buyer pays</div><div class="k" id="feeShareAlt"></div></div>
+    <div class="stat"><div class="v" id="breakevenNoAds" style="font-size:1.05rem">—</div><div class="k">Break-even price per item — most orders (no ad)</div><span class="bebadge" id="beBadgeNoAds">&#8592; This order</span><div class="v" id="breakevenAds" style="font-size:1.05rem;margin-top:10px">—</div><div class="k">Break-even price per item — if from an ad click</div><span class="bebadge" id="beBadgeAds">&#8592; This order</span></div>
   </div>
   <p class="note warn" id="beScope" style="display:none"></p>
   <p class="note" id="beNote"></p>
@@ -315,10 +332,10 @@
   <table>
     <thead><tr><th>Fee</th><th>Rate</th><th>Charged on</th></tr></thead>
     <tbody>
-      <tr><td>Listing fee</td><td>$0.20 per item</td><td>When you publish, every 4 months if unsold, and each time a listing sells and renews</td></tr>
+      <tr><td>Listing fee</td><td>$0.20 per item</td><td>$0.20 when you publish (covers the first item) + $0.20 for each extra item when it sells; selling 10 items costs $2.00 in listing fees in total</td></tr>
       <tr><td>Transaction fee</td><td>6.5%</td><td>Item price + shipping charged + gift wrap (US: not on sales tax)</td></tr>
       <tr><td>Payment processing (US)</td><td>3% + $0.25 per order</td><td>Total order amount; the $0.25 is charged once per order, not per item</td></tr>
-      <tr><td>Offsite Ads</td><td>15% or 12%</td><td>Only on orders attributed to an Offsite Ad click (30-day window); under $10,000 in shop revenue in any consecutive 365-day period: 15% and you can opt out; at $10,000 or more: 12% and required for the life of your shop; capped at $100 per order</td></tr>
+      <tr><td>Offsite Ads</td><td>15% or 12%</td><td>Item price + shipping charged (the full order total) — only on orders attributed to an Offsite Ad click (30-day window); under $10,000 in shop revenue in any consecutive 365-day period: 15% and you can opt out; at $10,000 or more: 12% and required for the life of your shop; capped at $100 per order</td></tr>
     </tbody>
   </table>
   <p class="note">Rates last checked 2026-12-07. Check them yourself: <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy?segment=selling" target="_blank" rel="noopener">Etsy Help — What are the Fees and Taxes for Selling on Etsy?</a>, <a href="https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work?ref=blog.hayleyjade.co.uk&amp;segment=selling" target="_blank" rel="noopener">How Etsy's Offsite Ads Work</a>, and the full <a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener">Fees &amp; Payments Policy</a>. These are US Etsy Payments rates — sellers outside the US should check their local rates. Payment processing rates differ outside the US (for example 4% + £0.20 in the UK). Small regulatory fees may apply in some countries — check the policy page before relying on a figure.</p>
@@ -334,16 +351,19 @@
     <li>Total fees: <strong>$3.30</strong> — you keep <strong>$26.70</strong> before your own costs.</li>
   </ul>
   <p style="margin-top:10px">Same $30 item, but the sale came through an Offsite Ad at 12% — the rate for shops that made $10,000 or more in revenue in any consecutive 365-day period: add $3.60 (12% × $30.00) and the fees total $6.90 — about twice the $3.30 without ads. You keep $23.10 before your own costs.</p>
+  <p style="margin-top:10px">The ad fee is charged on the full order total, including shipping: if that $30 item also had $6.00 shipping charged, the 12% ad fee would be 12% × $36.00 = $4.32, not 12% × $30.00.</p>
 </article>
 
 <article class="triocard" id="notincluded">
   <h2>What this calculator leaves out</h2>
-  <p>Four things it does not count — check them separately before you rely on a figure:</p>
+  <p>Six things it does not count — check them separately before you rely on a figure:</p>
   <ul>
     <li><strong>Etsy Ads</strong> — Etsy's own in-house promoted listings, where you set a daily budget. That is a different fee from Offsite Ads, and it is not in this calculator.</li>
     <li><strong>Listing renewal</strong> — $0.20 every four months if a listing does not sell.</li>
     <li><strong>Regulatory fees</strong> — small fees that may apply in some countries.</li>
     <li><strong>Non-US rates and currency</strong> — payment processing rates differ outside the US (for example 4% + £0.20 in the UK), and listing in a currency other than your payment account currency can add conversion costs.</li>
+    <li><strong>Packaging</strong> — boxes, mailers, tape and labels. Add your per-order packaging cost to the carrier cost above if you want the profit to include it.</li>
+    <li><strong>Your time</strong> — picking, packing and trips to the post office. It is not an Etsy fee, but it is a real cost of the sale — the profit above does not deduct it.</li>
   </ul>
 </article>
 </div>
@@ -351,17 +371,18 @@
 <section id="faq">
   <h2>Frequently asked questions</h2>
   <div class="faqgrid">
-  <details><summary>What fees does Etsy charge sellers in 2026?</summary><p>Four fees on a standard US sale: a $0.20 listing fee per item, a 6.5% transaction fee on the item price plus shipping charged, a payment processing fee of 3% + $0.25 per order, and an Offsite Ads fee of 15% (or 12% for shops that made $10,000 or more in revenue in any consecutive 365-day period) only on orders attributed to an Offsite Ad, capped at $100 per order.</p></details>
+  <details><summary>What fees does Etsy charge sellers in 2026?</summary><p>Four fees on a standard US sale: a $0.20 listing fee per item, a 6.5% transaction fee on the item price plus shipping charged, a payment processing fee of 3% + $0.25 per order, and an Offsite Ads fee of 15% (or 12% for shops that made $10,000 or more in revenue in any consecutive 365-day period) only on orders attributed to an Offsite Ad, capped at $100 per order. The Offsite Ads fee is a percentage of the full order total — the item price plus the shipping you charge the buyer.</p></details>
   <details><summary>Is the 6.5% transaction fee charged on shipping too?</summary><p>Yes. Etsy's 6.5% transaction fee applies to the item price plus the shipping you charge the buyer (and gift wrap). The 3% payment processing fee applies to the total order amount as well. That is why free shipping is not really free — it raises the fee base, and you still pay the carrier.</p></details>
   <details open><summary>How much does Etsy take from a $30 sale?</summary><p>On a $30 item with no shipping charged and no Offsite Ads: $1.95 transaction fee (6.5%), $0.20 listing fee and $1.15 payment processing (3% + $0.25), a total of $3.30 in fees. You keep $26.70 before your product and shipping costs.</p></details>
-  <details><summary>What is the Etsy Offsite Ads fee, 12% or 15%?</summary><p>Shops that made less than $10,000 in revenue in any consecutive 365-day period pay 15% on orders attributed to an Offsite Ad and can opt out. Shops that made $10,000 or more in revenue in any consecutive 365-day period pay a discounted 12% and must participate for the life of the shop. The fee is capped at $100 per order and only applies when an ad click leads to a sale within 30 days.</p></details>
-  <details><summary>Do I pay the $0.20 listing fee if my item does not sell?</summary><p>Yes. The $0.20 listing fee is charged when you publish a listing and again every four months if it does not sell, and again each time a listing sells and renews. A separate $0.20 is charged for each extra item in a multi-quantity order.</p></details>
+  <details><summary>What is the Etsy Offsite Ads fee, 12% or 15%?</summary><p>Shops that made less than $10,000 in revenue in any consecutive 365-day period pay 15% on orders attributed to an Offsite Ad and can opt out. Shops that made $10,000 or more in revenue in any consecutive 365-day period pay a discounted 12% and must participate for the life of the shop. The fee is a percentage of the full order total — the item price plus the shipping you charge the buyer — so shipping is included in the fee base. The fee is capped at $100 per order and only applies when an ad click leads to a sale within 30 days.</p></details>
+  <details><summary>Do I pay the $0.20 listing fee if my item does not sell?</summary><p>Yes. The $0.20 listing fee is charged when you publish a listing, and again every four months if it does not sell. When items sell, the total listing cost is $0.20 per item sold: $0.20 was paid when the listing was created (that covers the first item), and $0.20 is charged for each extra item in the order — Etsy's own example: list 10 bowls and sell all 10, and the listing fees total $2.00 ($0.20 at listing plus $1.80 for the nine extra items). This calculator counts that full $0.20 per item, including the part paid when the listing was created. If the listing still has items left after an order, Etsy charges a $0.20 renewal fee when it sells again.</p></details>
   <details open><summary>How do I price an item so I do not lose money on Etsy?</summary><p>Work backwards from your costs. Enter your item cost and shipping cost in the calculator and it shows your break-even price — the lowest price at which the sale covers all Etsy fees and your costs. Price above it to make a profit — but the gap between your price and the break-even price is not your profit, because the fees grow as the price grows. Profit is price minus fees minus your costs; use the calculator to see the real number.</p></details>
   </div>
 </section>
 
 <section>
   <h2>Fee change log</h2>
+  <p class="log">2026-12-08: Fee lines now round to the cent before totals are added, break-even prices round up to the cent, and the listing-fee wording was unified with Etsy's own help page (total listing cost $0.20 per item sold). Rates unchanged.</p>
   <p class="log">2026-12-07: Calculator launched using Etsy's current published rates (6.5% transaction, $0.20 listing, 3% + $0.25 US payment processing, Offsite Ads 15% / 12% capped at $100). Rates are re-checked monthly; any change will be logged here.</p>
 </section>
 
@@ -380,6 +401,17 @@ function money(n) {
   var cents = Math.round((Math.abs(n) + 1e-9) * 100);
   return (n < 0 ? "-$" : "$") + (cents / 100).toFixed(2);
 }
+function r2(n) {
+  // Round a value to the cent. Every fee line is rounded first, then the
+  // totals are the sum of the rounded lines — so a pocket calculator
+  // reproduces every number on the page.
+  return Math.round((n + 1e-9) * 100) / 100;
+}
+function ceilCent(n) {
+  // Round UP to the cent: a break-even price must really break even, not
+  // leave the seller a cent short.
+  return Math.ceil((n - 1e-9) * 100) / 100;
+}
 var lastSummary = "";
 function calc() {
   var price = Math.max(0, parseFloat(document.getElementById("price").value) || 0);
@@ -392,43 +424,59 @@ function calc() {
   var adsTier = parseFloat(document.getElementById("adsTier").value) || 15;
   var adsAttr = document.getElementById("adsAttr").value === "yes";
 
-  var itemTotal = price * qty;
-  var buyerPays = itemTotal + shipCharged;
+  var itemTotal = r2(price * qty);
+  var buyerPays = r2(itemTotal + shipCharged);
   var feeBase = buyerPays;
 
-  var txnFee = 0.065 * feeBase;
-  var listFee = 0.20 * qty;
-  var procFee = 0.03 * feeBase + 0.25;
-  var adsFee = Math.min(adsTier / 100 * feeBase, 100);
-  var totalCost = cost * qty + shipCost;
+  var txnFee = r2(0.065 * feeBase);
+  var listFee = r2(0.20 * qty);
+  var procFee = r2(0.03 * feeBase + 0.25);
+  var adsFeeRaw = adsTier / 100 * feeBase;
+  var adsCapped = adsFeeRaw > 100;
+  var adsFee = r2(Math.min(adsFeeRaw, 100));
+  var totalCost = r2(cost * qty + shipCost);
 
   // Two scenarios, side by side: most orders are not ad orders.
-  var feesNoAds = txnFee + listFee + procFee;
-  var keepNoAds = buyerPays - feesNoAds;
-  var profitNoAds = keepNoAds - totalCost;
-  var feesAds = feesNoAds + adsFee;
-  var keepAds = buyerPays - feesAds;
-  var profitAds = keepAds - totalCost;
+  var feesNoAds = r2(txnFee + listFee + procFee);
+  var keepNoAds = r2(buyerPays - feesNoAds);
+  var profitNoAds = r2(keepNoAds - totalCost);
+  var feesAds = r2(feesNoAds + adsFee);
+  var keepAds = r2(buyerPays - feesAds);
+  var profitAds = r2(keepAds - totalCost);
 
   // The fee breakdown, totals and stats below follow the order as entered.
   var totalFees = adsAttr ? feesAds : feesNoAds;
   var keep = adsAttr ? keepAds : keepNoAds;
   var profit = adsAttr ? profitAds : profitNoAds;
-  var margin = buyerPays > 0 ? (profit / buyerPays * 100) : 0;
-  var feeShare = buyerPays > 0 ? (totalFees / buyerPays * 100) : 0;
+  var marginNoAds = buyerPays > 0 ? (profitNoAds / buyerPays * 100) : 0;
+  var marginAds = buyerPays > 0 ? (profitAds / buyerPays * 100) : 0;
+  var feeShareNoAds = buyerPays > 0 ? (feesNoAds / buyerPays * 100) : 0;
+  var feeShareAds = buyerPays > 0 ? (feesAds / buyerPays * 100) : 0;
 
   // Break-even unit price, for each scenario: solve (1 - 0.095 - adsRate) * (P*qty + shipCharged)
-  //   - 0.25 - 0.20*qty - (cost*qty + shipCost) = 0
+  //   - 0.25 - 0.20*qty - (cost*qty + shipCost) = 0, then round UP to the cent.
   function breakeven(rate) {
     var varRate = 0.065 + 0.03 + rate / 100;
     var fixed = 0.25 + 0.20 * qty + totalCost;
     var be = (1 - varRate) > 0 ? (fixed / (1 - varRate) - shipCharged) / qty : 0;
-    return be < 0 ? 0 : be;
+    if (be <= 0) return 0;
+    return ceilCent(be);
   }
   var beNoAds = breakeven(0);
   var beAds = breakeven(adsTier);
 
-  // Profit cards
+  // Main verdict: one sentence naming the profit that applies to this order.
+  var verdict = document.getElementById("mainVerdict");
+  if (adsAttr) {
+    verdict.textContent = "Your order came from an ad click: your profit is " + money(profitAds) + ". Most orders would have made " + money(profitNoAds) + ".";
+  } else {
+    verdict.textContent = "Your order is a most-orders sale (not from an ad): your profit is " + money(profitNoAds) + ". If it had come from an ad click, it would be " + money(profitAds) + ".";
+  }
+  if (shipCostEmpty) {
+    verdict.textContent += " Carrier cost not entered, so these profits are higher than the real ones.";
+  }
+
+  // Profit cards — greyed and marked "not final" while the carrier cost is missing.
   var pNoAds = document.getElementById("profitNoAds");
   pNoAds.textContent = money(profitNoAds);
   pNoAds.className = "pc-amt" + (profitNoAds < 0 ? " neg" : "");
@@ -439,6 +487,8 @@ function calc() {
   document.getElementById("perItemAds").textContent = money(profitAds / qty) + " per item";
   document.getElementById("cardNoAds").classList.toggle("active", !adsAttr);
   document.getElementById("cardAds").classList.toggle("active", adsAttr);
+  document.getElementById("cardNoAds").classList.toggle("est", shipCostEmpty);
+  document.getElementById("cardAds").classList.toggle("est", shipCostEmpty);
   document.getElementById("shipWarnTop").style.display = shipCostEmpty ? "block" : "none";
 
   var adsWorth = document.getElementById("adsWorth");
@@ -455,7 +505,7 @@ function calc() {
 
   document.getElementById("scenarioLbl").textContent = adsAttr
     ? "These fees are for this order as entered — it came from an ad click, so the Offsite Ads fee at " + adsTier + "% is included."
-    : "These fees are for this order as entered — most orders are not from an ad, so no Offsite Ads fee is included below.";
+    : "These fees are for this order as entered — most orders are not from an ad, so no Offsite Ads fee is included below. The ad fee this order would pay is shown dimmed.";
   document.getElementById("buyerPays").textContent = money(buyerPays);
   document.getElementById("qtyEcho").textContent = qty;
   document.getElementById("qtyWord").textContent = qty > 1 ? "items" : "item";
@@ -463,26 +513,38 @@ function calc() {
   document.getElementById("listFee").textContent = "-" + money(listFee).replace("-", "");
   document.getElementById("procFee").textContent = "-" + money(procFee).replace("-", "");
   var adsRow = document.getElementById("adsRow");
-  if (adsAttr) {
-    adsRow.style.display = "flex";
-    document.getElementById("adsRate").textContent = adsTier;
-    document.getElementById("adsBase").textContent = money(feeBase);
-    document.getElementById("adsFee").textContent = "-" + money(adsFee).replace("-", "");
+  adsRow.classList.toggle("dim", !adsAttr);
+  document.getElementById("adsRate").textContent = adsTier;
+  document.getElementById("adsBase").textContent = money(feeBase);
+  document.getElementById("adsFee").textContent = "-" + money(adsFee).replace("-", "");
+  document.getElementById("adsWouldBe").style.display = adsAttr ? "none" : "block";
+  var capNote = document.getElementById("capNote");
+  if (adsCapped) {
+    capNote.style.display = "block";
+    capNote.className = "note warn";
+    capNote.textContent = "Offsite Ads fee capped at $100 — without the cap it would be " + money(adsFeeRaw) + (adsAttr ? " on this order." : " if this order came from an ad click.");
   } else {
-    adsRow.style.display = "none";
+    capNote.style.display = "none";
   }
   document.getElementById("totalFees").textContent = "-" + money(totalFees).replace("-", "");
+  document.getElementById("totalFeesLbl").textContent = adsAttr ? "Total Etsy fees — this order (from an ad click)" : "Total Etsy fees — this order (most orders, no ad)";
+  document.getElementById("totalFeesAlt").textContent = adsAttr ? "Most orders would pay " + money(feesNoAds) + " in fees." : "If from an ad click: " + money(feesAds) + " in fees.";
   document.getElementById("costLine").textContent = "-" + money(cost * qty).replace("-", "") + (cost > 0 ? " (" + money(cost) + " × " + qty + (qty > 1 ? " items)" : " item)") : "");
   document.getElementById("shipCostLine").textContent = shipCostEmpty ? "not entered yet" : "-" + money(shipCost).replace("-", "") + " (once per order)";
   var keepCell = document.getElementById("keepCell");
   keepCell.textContent = money(keep);
   keepCell.className = "tv " + (keep >= 0 ? "pos" : "neg");
-  document.getElementById("margin").textContent = margin.toFixed(1) + "%";
-  document.getElementById("marginLbl").textContent = "Net profit margin — profit as % of the " + money(buyerPays) + " the buyer pays";
-  document.getElementById("feeShare").textContent = feeShare.toFixed(1) + "%";
-  document.getElementById("feeShareLbl").textContent = "Etsy fees as % of the " + money(buyerPays) + " the buyer pays";
+  document.getElementById("keepAlt").textContent = adsAttr ? "Most orders would keep " + money(keepNoAds) + "." : "If from an ad click: " + money(keepAds) + ".";
+  document.getElementById("margin").textContent = (adsAttr ? marginAds : marginNoAds).toFixed(1) + "%";
+  document.getElementById("marginLbl").textContent = adsAttr ? "Profit margin — if from an ad click, as % of the " + money(buyerPays) + " the buyer pays" : "Profit margin — most orders (no ad), as % of the " + money(buyerPays) + " the buyer pays";
+  document.getElementById("marginAlt").textContent = adsAttr ? "Most orders: " + marginNoAds.toFixed(1) + "%" : "If from an ad click: " + marginAds.toFixed(1) + "%";
+  document.getElementById("feeShare").textContent = (adsAttr ? feeShareAds : feeShareNoAds).toFixed(1) + "%";
+  document.getElementById("feeShareLbl").textContent = adsAttr ? "Etsy fees as % of the " + money(buyerPays) + " the buyer pays — if from an ad click" : "Etsy fees as % of the " + money(buyerPays) + " the buyer pays — most orders (no ad)";
+  document.getElementById("feeShareAlt").textContent = adsAttr ? "Most orders: " + feeShareNoAds.toFixed(1) + "%" : "If from an ad click: " + feeShareAds.toFixed(1) + "%";
   document.getElementById("breakevenNoAds").textContent = money(beNoAds);
   document.getElementById("breakevenAds").textContent = money(beAds);
+  document.getElementById("beBadgeNoAds").style.display = adsAttr ? "none" : "block";
+  document.getElementById("beBadgeAds").style.display = adsAttr ? "block" : "none";
   var beScope = document.getElementById("beScope");
   if (qty > 1) {
     beScope.style.display = "block";
@@ -490,21 +552,27 @@ function calc() {
   } else {
     beScope.style.display = "none";
   }
-  document.getElementById("beNote").textContent = "Break-even (most orders, no ad) " + money(beNoAds) + " — the buyer would actually pay " + money(beNoAds * qty + shipCharged) + " in total (price + shipping charged) to break even. Break-even (if from an ad click, " + adsTier + "%) " + money(beAds) + " — the buyer would pay " + money(beAds * qty + shipCharged) + " in total. Both assume: item cost " + money(cost) + " per item, you pay the carrier " + (shipCostEmpty ? "not entered" : money(shipCost)) + ", " + money(shipCharged) + " shipping charged to the buyer, quantity " + qty + ", a $0.20 listing fee per item and the $0.25 per-order processing charge.";
+  document.getElementById("beNote").textContent = "Break-even (most orders, no ad) " + money(beNoAds) + " — the buyer would actually pay " + money(beNoAds * qty + shipCharged) + " in total (price + shipping charged) to break even. Break-even (if from an ad click, " + adsTier + "%) " + money(beAds) + " — the buyer would pay " + money(beAds * qty + shipCharged) + " in total. Both assume: item cost " + money(cost) + " per item, you pay the carrier " + (shipCostEmpty ? "not entered" : money(shipCost)) + ", " + money(shipCharged) + " shipping charged to the buyer, quantity " + qty + ", a $0.20 listing fee per item and the $0.25 per-order processing charge. Break-even prices are rounded up to the cent, so pricing at the break-even price covers your costs.";
 
   lastSummary = "Etsy fee calculator — this order\n"
     + "Item: " + money(price) + " × " + qty + " · Shipping charged: " + money(shipCharged) + " · Buyer pays: " + money(buyerPays) + "\n"
-    + "Etsy fees (most orders, no ad): " + money(feesNoAds) + " · You keep: " + money(keepNoAds) + "\n"
+    + "Etsy fees (most orders, no ad): " + money(feesNoAds) + " · Left after Etsy fees: " + money(keepNoAds) + "\n"
+    + "Etsy fees (if from an ad click, " + adsTier + "%): " + money(feesAds) + " · Left after Etsy fees: " + money(keepAds) + "\n"
     + "Profit — most orders (not from an ad): " + money(profitNoAds) + " (" + money(profitNoAds / qty) + " per item)\n"
     + "Profit — if this order came from an ad click (" + adsTier + "%): " + money(profitAds) + " (" + money(profitAds / qty) + " per item)\n"
     + "Break-even price per item: " + money(beNoAds) + " (no ad) / " + money(beAds) + " (with ad at " + adsTier + "%)\n"
-    + "Buyer pays " + money(beNoAds * qty + shipCharged) + " in total to break even (no ad).";
+    + "Buyer pays " + money(beNoAds * qty + shipCharged) + " in total to break even (no ad) / " + money(beAds * qty + shipCharged) + " (with ad).\n"
+    + (shipCostEmpty ? "Carrier cost NOT entered — these profits are higher than the real ones.\n" : "")
+    + (adsCapped ? "Offsite Ads fee capped at $100 (without the cap it would be " + money(adsFeeRaw) + ").\n" : "")
+    + "Figures are rounded to the cent; totals are the sum of the rounded fee lines. Packaging and your time are not deducted.";
+  document.getElementById("copyPreview").textContent = lastSummary;
   document.getElementById("results").classList.add("show");
 }
 function copyResults() {
   var done = function () {
     var btn = document.getElementById("copyBtn");
     btn.textContent = "Copied!";
+    document.getElementById("copyWrap").open = true;
     setTimeout(function () { btn.textContent = "Copy results"; }, 2000);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
