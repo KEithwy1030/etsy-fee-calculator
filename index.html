@@ -117,6 +117,8 @@
   .pcard.est .pc-est { display: block; }
   .pc-badge { display: none; margin-top: 8px; font-size: 0.82rem; font-weight: 700; color: var(--green); }
   .pcard.active .pc-badge { display: block; }
+  .pc-top { display: none; margin: -18px -16px 10px; background: var(--green); color: var(--cream); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; padding: 6px 8px; border-radius: 14px 14px 0 0; }
+  .pcard.active .pc-top { display: block; }
   .copybtn { display: block; width: 100%; margin-top: 16px; padding: 11px; font-size: 0.98rem; font-weight: 700; font-family: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--clay); border-radius: 20px; cursor: pointer; }
   .copybtn:hover { background: var(--clay-faint); }
   .copywrap { margin-top: 10px; }
@@ -149,7 +151,7 @@
   .stat + .stat { border-left: 2px dashed var(--clay-soft); }
   .stat .v { font-family: "Fraunces", Georgia, serif; font-size: 1.25rem; font-weight: 700; }
   .stat .k { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
-  .bebadge { display: none; font-size: 0.8rem; font-weight: 700; color: var(--green); }
+  .bebadge { display: none; font-size: 0.8rem; font-weight: 700; color: var(--cream); background: var(--green); border-radius: 999px; padding: 3px 12px; margin-top: 5px; text-align: center; }
   .note { font-size: 0.85rem; color: var(--muted); margin-top: 14px; }
   .note.warn { color: var(--clay); font-weight: 700; }
   .fieldhint { font-size: 0.82rem; color: var(--muted); margin-top: 6px; line-height: 1.5; }
@@ -278,6 +280,7 @@
   <p class="verdict" id="mainVerdict"></p>
   <div class="profitcards">
     <div class="pcard" id="cardNoAds">
+      <div class="pc-top">This order</div>
       <div class="pc-k">Most orders — not from an ad</div>
       <div class="pc-amt" id="profitNoAds">$26.70</div>
       <div class="pc-lbl">profit after Etsy fees and the costs you entered — packaging and your time not deducted yet</div>
@@ -286,6 +289,7 @@
       <div class="pc-badge">&#8592; This order</div>
     </div>
     <div class="pcard" id="cardAds">
+      <div class="pc-top">This order</div>
       <div class="pc-k">If this order came from an ad click</div>
       <div class="pc-amt" id="profitAds">$26.70</div>
       <div class="pc-lbl">profit after Etsy fees and the costs you entered — packaging and your time not deducted yet</div>
