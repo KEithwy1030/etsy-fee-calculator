@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ETTGWM1H8Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ETTGWM1H8Z');
+</script>
   <meta name="google-site-verification" content="_TzJS8R0X5cdqI3E9GhXv39p3ehD7FemOH0FxWCYoy4" />
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
@@ -425,6 +433,7 @@ function ceilCent(n) {
 }
 var lastSummary = "";
 function calc() {
+  if (typeof gtag === 'function' && arguments.length && arguments[0] && (arguments[0].type === 'input' || arguments[0].type === 'change') && !window.__gaCalcSent) { window.__gaCalcSent = true; try { gtag('event', 'calculate'); } catch (e) {} }
   var price = Math.max(0, parseFloat(document.getElementById("price").value) || 0);
   var qty = Math.max(1, Math.floor(parseFloat(document.getElementById("qty").value) || 1));
   var shipCharged = Math.max(0, parseFloat(document.getElementById("shipCharged").value) || 0);
