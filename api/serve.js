@@ -1,5 +1,12 @@
 // Logs each request to Supabase, then serves the static file from GitHub main.
 // Logging must never break the page: 1.5s timeout, all errors swallowed.
+//
+// NOTE: Vercel checks the filesystem BEFORE rewrites, so a `rewrites` rule whose
+// source matches an existing static file is silently dead. Routing therefore
+// uses `routes` (evaluated before the filesystem) with `?file=` carrying the
+// target, and this function accepts both signals: the original pathname
+// (when Vercel shows it) or the `file` query param (when it shows the
+// rewritten destination).
 const SUPABASE_URL = 'https://hrqlyfsvhjvggnwksbbs.supabase.co/rest/v1/site_requests';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhycWx5ZnN2aGp2Z2dud2tzYmJzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MjAxMTUsImV4cCI6MjExMjQ5NjExNX0.AEoTOytPuABEEOxeNewt5uNFExSm9HxKrExr49FlKE4';
 const SITE = 'etsy-fee-calculator-two.vercel.app';
@@ -49,8 +56,15 @@ async function logRequest(req, path) {
 
 module.exports = async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  const path = url.pathname;
-  const file = FILES[path];
+  const fileParam = url.searchParams.get('file');
+  let file = null;
+  let path = url.pathname;
+  if (FILES[url.pathname]) {
+    file = FILES[url.pathname];
+  } else if (fileParam && TYPES[fileParam]) {
+    file = fileParam;
+    path = file === 'index.html' ? '/' : '/' + file;
+  }
 
   await logRequest(req, path);
 
