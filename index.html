@@ -26,6 +26,8 @@
 <meta property="og:description" content="Enter a price, see every Etsy fee line by line, and find out your profit and break-even price on each sale. Free, no signup.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://etsy-fee-calculator-two.vercel.app/">
+<meta property="og:image" content="https://etsy-fee-calculator-two.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -410,6 +412,7 @@
   <p>Etsy Fee Calculator — a free tool for Etsy sellers. Not affiliated with or endorsed by Etsy, Inc. Figures are estimates from Etsy's published fee rates, last checked 2026-12-07; Etsy can change its fees at any time. This is not financial or tax advice.</p>
   <p style="margin-top:8px">Maintained by the maker of this calculator — the rates are re-checked every month against Etsy's published fee pages. Last checked 2026-12-07.</p>
   <p style="margin-top:8px">More free tools from the same maker: <a href="https://concrete-calculator-eta.vercel.app/">Concrete Calculator</a> &mdash; work out how much concrete, how many bags, and what it costs &middot; <a href="https://llms-txt-generator-bice.vercel.app/">llms.txt Generator</a> &mdash; build an llms.txt file for your website.</p>
+  <p style="margin-top:8px"><a href="/privacy.html">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
 </footer>
 
 </div>
@@ -665,6 +668,18 @@ window.addEventListener("DOMContentLoaded", calc);
 document.getElementById("adsTier").addEventListener("change", calc);
 document.getElementById("adsAttr").addEventListener("change", calc);
 document.getElementById("copyBtn").addEventListener("click", copyResults);
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  try {
+    var u = new URL(a.href);
+    if (u.hostname !== window.location.hostname && typeof gtag === 'function') {
+      gtag('event', 'outbound_click', { link_url: a.href });
+    }
+  } catch (err) {}
+});
 </script>
 </body>
 </html>
