@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ETTGWM1H8Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ETTGWM1H8Z');
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etsy Fees on a $50 Item — $5.20 in Fees, $44.80 Left (2026)</title>
+<meta name="description" content="Etsy takes $5.20 in fees on a $50 item with no shipping charged, leaving $44.80: $3.25 transaction fee (6.5%), $0.20 listing fee, $1.75 payment processing (3% + $0.25). With Offsite Ads: $12.70 total at 15%, $11.20 at 12%.">
+<link rel="canonical" href="https://etsy-fee-calculator-two.vercel.app/etsy-fees-on-a-50-dollar-item">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Etsy Fees on a $50 Item — $5.20 in Fees, $44.80 Left">
+<meta property="og:description" content="Full fee-by-fee breakdown of a $50 Etsy sale, with shipping charged, quantity and Offsite Ads worked through in plain tables.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://etsy-fee-calculator-two.vercel.app/etsy-fees-on-a-50-dollar-item">
+<meta property="og:image" content="https://etsy-fee-calculator-two.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How much does Etsy take from a $50 sale?", "acceptedAnswer": { "@type": "Answer", "text": "On a $50 item with no shipping charged and no Offsite Ads, Etsy takes $5.20 in total: a $3.25 transaction fee (6.5%), a $0.20 listing fee and $1.75 payment processing (3% + $0.25). That leaves $44.80 after Etsy fees, before your product and shipping costs." } },
+    { "@type": "Question", "name": "How much does Etsy take from a $50 sale that came through Offsite Ads?", "acceptedAnswer": { "@type": "Answer", "text": "Add the Offsite Ads fee on top of the standard $5.20. At 15% that is another $7.50, for $12.70 in total fees and $37.30 left. At 12% it is another $6.00, for $11.20 in total fees and $38.80 left. The ad fee only applies to orders attributed to an Offsite Ad click and is capped at $100 per order." } },
+    { "@type": "Question", "name": "What if I charge shipping on a $50 Etsy item?", "acceptedAnswer": { "@type": "Answer", "text": "The percentage fees are charged on the item price plus the shipping you charge the buyer. A $50 item with $6.00 shipping charged has a $56.00 fee base: a $3.64 transaction fee, a $0.20 listing fee and $1.93 payment processing, $5.77 in total. The buyer pays $56.00, so $50.23 is left after Etsy fees, before you pay the carrier and your product cost." } }
+  ]
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF5EC; --clay: #C96F4A; --clay-deep: #B25F3E;
+    --clay-soft: rgba(201, 111, 74, 0.4); --clay-faint: rgba(201, 111, 74, 0.18);
+    --green: #4C6444; --ink: #3B2F2A; --muted: #8A7A6E; --paper: #FFFDF8;
+    --cream-line: rgba(250, 245, 236, 0.55);
+  }
+  body { font-family: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.65; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+  a { color: var(--clay); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 14px; border-bottom: 2px dashed var(--clay-soft); }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; display: block; }
+  .brand span { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--ink); line-height: 1.15; }
+  .navlinks { display: flex; gap: 18px; }
+  .navlinks a { font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
+  .navlinks a:hover { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+  .signboard { margin-top: 30px; background: var(--clay); border-radius: 20px; padding: 32px 26px 28px; text-align: center; position: relative; }
+  .signboard::before { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--cream-line); border-radius: 13px; pointer-events: none; }
+  .signboard h1 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 2rem; line-height: 1.2; color: var(--cream); }
+  .answer { text-align: center; font-size: 1.12rem; max-width: 760px; margin: 22px auto 0; }
+  .answer strong { color: var(--green); }
+  .card { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 24px 22px; margin-top: 28px; }
+  h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 10px; }
+  .card p { font-size: 0.97rem; }
+  .card p + p { margin-top: 10px; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+  th, td { text-align: right; padding: 9px 8px; vertical-align: top; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 0.92rem; border-bottom: 2px solid var(--clay); }
+  td { border-bottom: 1px dashed var(--clay-soft); }
+  tr.hl td { background: var(--cream); font-weight: 700; }
+  td.keep { color: var(--green); font-weight: 700; }
+  .note { font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+  .cta { display: inline-block; margin-top: 14px; padding: 12px 22px; font-weight: 700; color: var(--cream); background: var(--clay); border-radius: 20px; text-decoration: none; }
+  .cta:hover { background: var(--clay-deep); }
+  .calcgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .calcgrid label { font-weight: 700; font-size: 0.9rem; display: block; }
+  .calcgrid input, .calcgrid select { width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--cream); border: 2px dashed var(--clay-soft); border-radius: 20px; }
+  .receipt { border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; font-size: 0.97rem; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .receipt .row.total { font-weight: 700; border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; }
+  .receipt .keep { color: var(--green); font-weight: 700; }
+  details { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 16px 18px; margin-top: 12px; }
+  summary { font-family: "Fraunces", Georgia, serif; font-weight: 600; cursor: pointer; }
+  details p { margin-top: 8px; }
+  footer { margin-top: 48px; padding-top: 26px; border-top: 2px dashed var(--clay-soft); text-align: center; font-size: 0.85rem; color: var(--muted); }
+  .footlogo img { width: 64px; height: 64px; display: block; margin: 0 auto 14px; }
+  @media (max-width: 640px) {
+    .signboard h1 { font-size: 1.55rem; }
+    .navlinks { display: none; }
+    .card { padding-left: 16px; padding-right: 16px; }
+    .calcgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+<nav class="topbar">
+  <a class="brand" href="/">
+    <img src="/assets/icon.png" alt="" width="40" height="40">
+    <span>Etsy Fee Calculator</span>
+  </a>
+  <div class="navlinks">
+    <a href="/#calculator">Calculator</a>
+    <a href="/#fees">Fee table</a>
+    <a href="/#example">Example</a>
+    <a href="/#faq">FAQ</a>
+  </div>
+</nav>
+
+<header class="signboard">
+  <h1>Etsy Fees on a $50 Item</h1>
+</header>
+<p class="answer">On a $50 item with no shipping charged, Etsy takes <strong>$5.20</strong> in fees and you keep <strong>$44.80</strong> — before your product and shipping costs. That is a $3.25 transaction fee (6.5%), a $0.20 listing fee, and $1.75 payment processing (3% + $0.25). US Etsy Payments rates, one item per order, no Offsite Ads.</p>
+
+<article class="card">
+  <h2>The $50 receipt, line by line</h2>
+  <p>Every fee line is rounded to the cent, and the total is the sum of the rounded lines — a pocket calculator reproduces every number on this page.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Fee</th><th>Rate</th><th>Worked out</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr><td>Transaction fee</td><td>6.5%</td><td>6.5% &times; $50.00</td><td>$3.25</td></tr>
+      <tr><td>Listing fee</td><td>$0.20 / item</td><td>1 item &times; $0.20</td><td>$0.20</td></tr>
+      <tr><td>Payment processing (US)</td><td>3% + $0.25 / order</td><td>3% &times; $50.00 + $0.25</td><td>$1.75</td></tr>
+      <tr class="hl"><td>Total Etsy fees</td><td>10.4% of the price</td><td>$3.25 + $0.20 + $1.75</td><td>$5.20</td></tr>
+      <tr><td>You keep, after Etsy fees</td><td></td><td>$50.00 &minus; $5.20</td><td class="keep">$44.80</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">&ldquo;You keep&rdquo; is after Etsy fees only. Your product cost, packaging and the shipping you pay the carrier still come out of the $44.80 — that is what decides your real profit.</p>
+</article>
+
+<article class="card">
+  <h2>Same $50, four ways it can arrive</h2>
+  <p>Shipping charged, quantity and an ad click each move the number. The listing fee is $0.20 per item sold (N &times; $0.20), while the $0.25 in payment processing is charged once per order, not per item.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Order</th><th>Buyer pays</th><th>Transaction fee<br>6.5%</th><th>Listing fee</th><th>Payment processing<br>3% + $0.25</th><th>Offsite Ads</th><th>Total fees</th><th>Left after fees</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td>1 &times; $50.00, no shipping charged</td><td>$50.00</td><td>$3.25</td><td>$0.20</td><td>$1.75</td><td>—</td><td>$5.20</td><td class="keep">$44.80</td></tr>
+      <tr><td>1 &times; $50.00 + $6.00 shipping charged</td><td>$56.00</td><td>$3.64</td><td>$0.20</td><td>$1.93</td><td>—</td><td>$5.77</td><td class="keep">$50.23</td></tr>
+      <tr><td>2 &times; $25.00, no shipping charged</td><td>$50.00</td><td>$3.25</td><td>$0.40</td><td>$1.75</td><td>—</td><td>$5.40</td><td class="keep">$44.60</td></tr>
+      <tr><td>1 &times; $50.00 via Offsite Ads at 15%</td><td>$50.00</td><td>$3.25</td><td>$0.20</td><td>$1.75</td><td>$7.50</td><td>$12.70</td><td class="keep">$37.30</td></tr>
+      <tr><td>1 &times; $50.00 via Offsite Ads at 12%</td><td>$50.00</td><td>$3.25</td><td>$0.20</td><td>$1.75</td><td>$6.00</td><td>$11.20</td><td class="keep">$38.80</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Two things to notice. Charging $6.00 shipping raises the fee base to $56.00, so fees rise to $5.77 even though the extra $6.00 goes to the carrier — &ldquo;free shipping&rdquo; folded into the price raises the fee base the same way. And an Offsite Ads sale more than doubles the standard fees at the 15% rate ($5.20 &rarr; $12.70); how that fee is triggered, and when the $100 cap bites, is worked through on the <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> page.</p>
+</article>
+
+<article class="card">
+  <h2>Try your own numbers</h2>
+  <p>Start from $50 and change any line — the receipt below uses the same rates and the same rounded-line arithmetic as the tables above.</p>
+  <div class="calcgrid">
+    <label>Item price ($)<input id="price" type="number" min="0" step="0.01" value="50"></label>
+    <label>Shipping charged to buyer ($)<input id="ship" type="number" min="0" step="0.01" value="0"></label>
+    <label>Quantity (items)<input id="qty" type="number" min="1" step="1" value="1"></label>
+  </div>
+  <div class="receipt" aria-live="polite">
+    <div class="row"><span>Buyer pays (price &times; quantity + shipping charged)</span><span id="rBuyer">$50.00</span></div>
+    <div class="row"><span>Transaction fee (6.5%)</span><span id="rTxn">$3.25</span></div>
+    <div class="row"><span>Listing fee (quantity &times; $0.20)</span><span id="rList">$0.20</span></div>
+    <div class="row"><span>Payment processing (3% + $0.25 per order)</span><span id="rPay">$1.75</span></div>
+    <div class="row total"><span>Total Etsy fees</span><span id="rTotal">$5.20</span></div>
+    <div class="row"><span>Left after Etsy fees, before your costs</span><span class="keep" id="rKeep">$44.80</span></div>
+  </div>
+  <p>For product cost, carrier cost, profit margin and break-even price as well, use the full calculator:</p>
+  <a class="cta" href="/#calculator">Open the Etsy fee calculator</a>
+  <p class="note">Rates last checked 2026-12-07 against Etsy's published fee pages. These are US Etsy Payments rates — payment processing differs outside the US (for example 4% + &pound;0.20 in the UK), and small regulatory fees may apply in some countries. Full rate table and sources are on the <a href="/#fees">calculator page</a>. Selling at a lower price point? See <a href="/etsy-fees-on-a-20-dollar-item">Etsy fees on a $20 item</a>.</p>
+</article>
+
+<section style="margin-top:36px">
+  <h2>Frequently asked questions</h2>
+  <details open><summary>How much does Etsy take from a $50 sale?</summary><p>On a $50 item with no shipping charged and no Offsite Ads, Etsy takes $5.20 in total: a $3.25 transaction fee (6.5%), a $0.20 listing fee and $1.75 payment processing (3% + $0.25). That leaves $44.80 after Etsy fees, before your product and shipping costs.</p></details>
+  <details><summary>How much does Etsy take from a $50 sale that came through Offsite Ads?</summary><p>Add the Offsite Ads fee on top of the standard $5.20. At 15% that is another $7.50, for $12.70 in total fees and $37.30 left. At 12% it is another $6.00, for $11.20 in total fees and $38.80 left. The ad fee only applies to orders attributed to an Offsite Ad click and is capped at $100 per order.</p></details>
+  <details><summary>What if I charge shipping on a $50 Etsy item?</summary><p>The percentage fees are charged on the item price plus the shipping you charge the buyer. A $50 item with $6.00 shipping charged has a $56.00 fee base: a $3.64 transaction fee, a $0.20 listing fee and $1.93 payment processing, $5.77 in total. The buyer pays $56.00, so $50.23 is left after Etsy fees, before you pay the carrier and your product cost.</p></details>
+</section>
+
+<footer>
+  <div class="footlogo"><img src="/assets/icon.png" alt="Etsy Fee Calculator — a handmade market stall awning" width="64" height="64"></div>
+  <p>Etsy Fee Calculator — a free tool for Etsy sellers. Not affiliated with or endorsed by Etsy, Inc. Figures are estimates from Etsy's published fee rates, last checked 2026-12-07; Etsy can change its fees at any time. This is not financial or tax advice.</p>
+  <p style="margin-top:8px">Maintained by the maker of this calculator — the rates are re-checked every month against Etsy's published fee pages. Last checked 2026-12-07.</p>
+  <p style="margin-top:8px">More free tools from the same maker: <a href="https://concrete-calculator-eta.vercel.app/">Concrete Calculator</a> &mdash; work out how much concrete, how many bags, and what it costs &middot; <a href="https://llms-txt-generator-bice.vercel.app/">llms.txt Generator</a> &mdash; build an llms.txt file for your website &middot; <a href="https://gravel-calculator-ebon.vercel.app/">Gravel Calculator</a> &mdash; how many tons, yards and bags of gravel you need &middot; <a href="https://whatnot-fee-calculator-one.vercel.app/">Whatnot Fee Calculator</a> &mdash; what you keep after Whatnot commission and processing &middot; <a href="https://youtube-monetization-checker-jet.vercel.app/">YouTube Monetization Checker</a> &mdash; check if your channel is eligible for monetization &middot; <a href="https://stripe-fee-calculator.vercel.app/">Stripe Fee Calculator</a> &mdash; what Stripe takes and what you keep per transaction.</p>
+  <p style="margin-top:8px"><a href="/">Etsy Fee Calculator</a> &middot; <a href="/etsy-fees-on-a-20-dollar-item">Etsy fees on a $20 item</a> &middot; <a href="/etsy-fees-on-a-50-dollar-item">Etsy fees on a $50 item</a> &middot; <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> &middot; <a href="/privacy">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+</footer>
+
+</div>
+<script>
+function r2(n) { return Math.round((Math.abs(n) + 1e-9) * 100) / 100 * (n < 0 ? -1 : 1); }
+function money(n) { return "$" + r2(n).toFixed(2); }
+function calc() {
+  var price = Math.max(0, parseFloat(document.getElementById("price").value) || 0);
+  var ship = Math.max(0, parseFloat(document.getElementById("ship").value) || 0);
+  var qty = Math.max(1, Math.round(parseFloat(document.getElementById("qty").value) || 1));
+  var buyer = r2(price * qty + ship);
+  var txn = r2(0.065 * buyer);
+  var list = r2(0.20 * qty);
+  var pay = r2(0.03 * buyer + 0.25);
+  var total = r2(txn + list + pay);
+  document.getElementById("rBuyer").textContent = money(buyer);
+  document.getElementById("rTxn").textContent = money(txn);
+  document.getElementById("rList").textContent = money(list);
+  document.getElementById("rPay").textContent = money(pay);
+  document.getElementById("rTotal").textContent = money(total);
+  document.getElementById("rKeep").textContent = money(buyer - total);
+}
+["price", "ship", "qty"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", function () {
+    if (typeof gtag === "function" && !window.__gaCalcSent) { window.__gaCalcSent = true; try { gtag("event", "calculate"); } catch (e) {} }
+    calc();
+  });
+});
+calc();
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("a") : null;
+  if (!a || !a.href) return;
+  try {
+    var u = new URL(a.href);
+    if (u.hostname !== window.location.hostname && typeof gtag === "function") {
+      gtag("event", "outbound_click", { link_url: a.href });
+    }
+  } catch (err) {}
+});
+</script>
+</body>
+</html>
