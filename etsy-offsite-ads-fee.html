@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ETTGWM1H8Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ETTGWM1H8Z');
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etsy Offsite Ads Fee — 15% or 12%, Capped at $100 per Order (2026)</title>
+<meta name="description" content="Etsy's Offsite Ads fee is 15% of the order total for shops under $10,000 revenue in any consecutive 365 days (you can opt out), 12% at $10,000 or more, capped at $100 per order. It only applies to orders attributed to an ad click within 30 days.">
+<link rel="canonical" href="https://etsy-fee-calculator-two.vercel.app/etsy-offsite-ads-fee">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Etsy Offsite Ads Fee — 15% or 12%, Capped at $100 per Order">
+<meta property="og:description" content="When the Offsite Ads fee is charged, which rate you pay, where the $100 cap bites, and what it costs on $20 to $1,000 orders — in plain tables.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://etsy-fee-calculator-two.vercel.app/etsy-offsite-ads-fee">
+<meta property="og:image" content="https://etsy-fee-calculator-two.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How much is the Etsy Offsite Ads fee, 12% or 15%?", "acceptedAnswer": { "@type": "Answer", "text": "Shops that made less than $10,000 in revenue in any consecutive 365-day period pay 15% on orders attributed to an Offsite Ad and can opt out. Shops that made $10,000 or more in revenue in any consecutive 365-day period pay a discounted 12% and must participate for the life of the shop. Either way the fee is capped at $100 per order." } },
+    { "@type": "Question", "name": "When is the Etsy Offsite Ads fee charged?", "acceptedAnswer": { "@type": "Answer", "text": "Only when a shopper clicks one of your Offsite Ads — ads Etsy places for your listings on sites like Google and social media — and buys from your shop within 30 days of that click. No ad click, no ad fee: ordinary sales pay only the standard fees. The fee is a percentage of the full order total, item price plus shipping charged." } },
+    { "@type": "Question", "name": "How does the $100 Offsite Ads cap work?", "acceptedAnswer": { "@type": "Answer", "text": "The Offsite Ads fee never exceeds $100 on a single order. At 15% the cap starts to bite on order totals above $666.67; at 12% above $833.33. On a $1,000 order the uncapped fee would be $150 at 15% or $120 at 12%, but you pay $100 either way." } },
+    { "@type": "Question", "name": "Can I opt out of Etsy Offsite Ads?", "acceptedAnswer": { "@type": "Answer", "text": "Only while your shop has made less than $10,000 in revenue in any consecutive 365-day period. Once a shop crosses $10,000 in any consecutive 365-day period, Offsite Ads becomes required for the life of the shop at the 12% rate — there is no opting back out." } }
+  ]
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF5EC; --clay: #C96F4A; --clay-deep: #B25F3E;
+    --clay-soft: rgba(201, 111, 74, 0.4); --clay-faint: rgba(201, 111, 74, 0.18);
+    --green: #4C6444; --ink: #3B2F2A; --muted: #8A7A6E; --paper: #FFFDF8;
+    --cream-line: rgba(250, 245, 236, 0.55);
+  }
+  body { font-family: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.65; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+  a { color: var(--clay); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 14px; border-bottom: 2px dashed var(--clay-soft); }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; display: block; }
+  .brand span { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--ink); line-height: 1.15; }
+  .navlinks { display: flex; gap: 18px; }
+  .navlinks a { font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
+  .navlinks a:hover { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+  .signboard { margin-top: 30px; background: var(--clay); border-radius: 20px; padding: 32px 26px 28px; text-align: center; position: relative; }
+  .signboard::before { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--cream-line); border-radius: 13px; pointer-events: none; }
+  .signboard h1 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 2rem; line-height: 1.2; color: var(--cream); }
+  .answer { text-align: center; font-size: 1.12rem; max-width: 780px; margin: 22px auto 0; }
+  .answer strong { color: var(--green); }
+  .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+  .tier { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 24px 22px; text-align: center; }
+  .tier .rate { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 2.6rem; color: var(--clay); line-height: 1.1; }
+  .tier h2 { font-size: 1.1rem; margin: 6px 0 8px; }
+  .tier p { font-size: 0.95rem; }
+  .card { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 24px 22px; margin-top: 28px; }
+  h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 10px; }
+  .card p { font-size: 0.97rem; }
+  .card p + p { margin-top: 10px; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 640px; }
+  th, td { text-align: right; padding: 9px 8px; vertical-align: top; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 0.92rem; border-bottom: 2px solid var(--clay); }
+  td { border-bottom: 1px dashed var(--clay-soft); }
+  tr.hl td { background: var(--cream); font-weight: 700; }
+  td.keep { color: var(--green); font-weight: 700; }
+  .note { font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+  .cta { display: inline-block; margin-top: 14px; padding: 12px 22px; font-weight: 700; color: var(--cream); background: var(--clay); border-radius: 20px; text-decoration: none; }
+  .cta:hover { background: var(--clay-deep); }
+  .calcgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+  .calcgrid label { font-weight: 700; font-size: 0.9rem; display: block; }
+  .calcgrid input, .calcgrid select { width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--cream); border: 2px dashed var(--clay-soft); border-radius: 20px; }
+  .receipt { border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; font-size: 0.97rem; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .receipt .row.total { font-weight: 700; border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; }
+  .receipt .keep { color: var(--green); font-weight: 700; }
+  details { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 16px 18px; margin-top: 12px; }
+  summary { font-family: "Fraunces", Georgia, serif; font-weight: 600; cursor: pointer; }
+  details p { margin-top: 8px; }
+  footer { margin-top: 48px; padding-top: 26px; border-top: 2px dashed var(--clay-soft); text-align: center; font-size: 0.85rem; color: var(--muted); }
+  .footlogo img { width: 64px; height: 64px; display: block; margin: 0 auto 14px; }
+  @media (max-width: 640px) {
+    .signboard h1 { font-size: 1.55rem; }
+    .navlinks { display: none; }
+    .card, .tier { padding-left: 16px; padding-right: 16px; }
+    .tiers, .calcgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+<nav class="topbar">
+  <a class="brand" href="/">
+    <img src="/assets/icon.png" alt="" width="40" height="40">
+    <span>Etsy Fee Calculator</span>
+  </a>
+  <div class="navlinks">
+    <a href="/#calculator">Calculator</a>
+    <a href="/#fees">Fee table</a>
+    <a href="/#example">Example</a>
+    <a href="/#faq">FAQ</a>
+  </div>
+</nav>
+
+<header class="signboard">
+  <h1>Etsy Offsite Ads Fee</h1>
+</header>
+<p class="answer">The Offsite Ads fee is <strong>15%</strong> of the order total for shops under $10,000 in revenue in any consecutive 365-day period — and you can opt out — or <strong>12%</strong> once a shop reaches $10,000, when participation becomes required for the life of the shop. Either way it is <strong>capped at $100 per order</strong>, and it is only charged when an ad click leads to the sale.</p>
+
+<div class="tiers">
+  <article class="tier">
+    <div class="rate">15%</div>
+    <h2>Under $10,000 revenue</h2>
+    <p>Your shop made less than $10,000 in revenue in any consecutive 365-day period. Offsite Ads is optional at this size: you can opt out in your shop settings, and opt back in later.</p>
+  </article>
+  <article class="tier">
+    <div class="rate">12%</div>
+    <h2>$10,000 revenue or more</h2>
+    <p>Your shop made $10,000 or more in revenue in any consecutive 365-day period. The rate drops to 12%, but participation is required for the life of the shop — there is no opting back out.</p>
+  </article>
+</div>
+
+<article class="card">
+  <h2>What triggers the fee</h2>
+  <p>Etsy advertises your listings off Etsy — on search engines and social media — at no upfront cost to you. You only pay when it works: if a shopper clicks one of those ads and buys from your shop <strong>within 30 days</strong> of the click, that order carries the Offsite Ads fee. No ad click, no ad fee — an ordinary sale pays only the standard fees.</p>
+  <p>The percentage is charged on the <strong>full order total</strong>: item price plus the shipping you charge the buyer (and gift wrap). A $30.00 item with $6.00 shipping charged has a $36.00 fee base, so at 12% the ad fee is 12% &times; $36.00 = $4.32, not 12% &times; $30.00. It also stacks on top of every standard fee — the 6.5% transaction fee, the $0.20-per-item listing fee and payment processing are all still charged in full.</p>
+  <p>Offsite Ads is not Etsy Ads. Etsy Ads is the separate in-house promoted-listings program where you set a daily budget; Offsite Ads has no budget to set and no keywords to pick — Etsy chooses which listings to advertise, and you pay the percentage only on attributed orders.</p>
+</article>
+
+<article class="card">
+  <h2>What it costs, order by order</h2>
+  <p>One item per order, no shipping charged, US Etsy Payments rates. Standard fees are the 6.5% transaction fee, the $0.20 listing fee and 3% + $0.25 payment processing; every line is rounded to the cent and totals are the sum of the rounded lines.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Order total</th><th>Standard fees</th><th>Offsite Ads<br>at 15%</th><th>Total fees<br>at 15%</th><th>Left</th><th>Offsite Ads<br>at 12%</th><th>Total fees<br>at 12%</th><th>Left</th></tr></thead>
+    <tbody>
+      <tr><td>$20.00</td><td>$2.35</td><td>$3.00</td><td>$5.35</td><td class="keep">$14.65</td><td>$2.40</td><td>$4.75</td><td class="keep">$15.25</td></tr>
+      <tr class="hl"><td>$50.00</td><td>$5.20</td><td>$7.50</td><td>$12.70</td><td class="keep">$37.30</td><td>$6.00</td><td>$11.20</td><td class="keep">$38.80</td></tr>
+      <tr><td>$100.00</td><td>$9.95</td><td>$15.00</td><td>$24.95</td><td class="keep">$75.05</td><td>$12.00</td><td>$21.95</td><td class="keep">$78.05</td></tr>
+      <tr><td>$500.00</td><td>$47.95</td><td>$75.00</td><td>$122.95</td><td class="keep">$377.05</td><td>$60.00</td><td>$107.95</td><td class="keep">$392.05</td></tr>
+      <tr><td>$1,000.00</td><td>$95.45</td><td>$100.00 (capped)</td><td>$195.45</td><td class="keep">$804.55</td><td>$100.00 (capped)</td><td>$195.45</td><td class="keep">$804.55</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">On small orders the ad fee is the biggest single line — on a $50 order at 15% it is $7.50 of the $12.70 total. On large orders the cap takes over: the fee stops growing at $100, so a $1,000 order pays the same ad fee at either rate.</p>
+</article>
+
+<article class="card">
+  <h2>Where the $100 cap bites</h2>
+  <p>The Offsite Ads fee never exceeds <strong>$100 on a single order</strong>. At 15%, 15% of the order total reaches $100 when the order total passes $666.67; at 12%, when it passes $833.33. Above those totals the effective rate falls as the order grows:</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Order total</th><th>15% uncapped</th><th>You pay at 15%</th><th>Effective rate</th><th>12% uncapped</th><th>You pay at 12%</th><th>Effective rate</th></tr></thead>
+    <tbody>
+      <tr><td>$500.00</td><td>$75.00</td><td>$75.00</td><td>15.0%</td><td>$60.00</td><td>$60.00</td><td>12.0%</td></tr>
+      <tr><td>$800.00</td><td>$120.00</td><td>$100.00</td><td>12.5%</td><td>$96.00</td><td>$96.00</td><td>12.0%</td></tr>
+      <tr><td>$1,000.00</td><td>$150.00</td><td>$100.00</td><td>10.0%</td><td>$120.00</td><td>$100.00</td><td>10.0%</td></tr>
+      <tr><td>$2,000.00</td><td>$300.00</td><td>$100.00</td><td>5.0%</td><td>$240.00</td><td>$100.00</td><td>5.0%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">The cap is per order, not per item and not per day: two separate $800 orders at 15% each carry their own fee ($100 + $100), while one $1,600 order carries a single capped $100.</p>
+</article>
+
+<article class="card">
+  <h2>Check an order of your own</h2>
+  <p>Enter the order total — item price plus shipping charged — and your rate. Standard fees below assume one item in the order.</p>
+  <div class="calcgrid">
+    <label>Order total: price + shipping charged ($)<input id="total" type="number" min="0" step="0.01" value="50"></label>
+    <label>Your Offsite Ads rate
+      <select id="rate">
+        <option value="15" selected>15% — under $10,000 revenue</option>
+        <option value="12">12% — $10,000 revenue or more</option>
+      </select>
+    </label>
+  </div>
+  <div class="receipt" aria-live="polite">
+    <div class="row"><span>Standard fees (6.5% + $0.20 listing + 3% + $0.25)</span><span id="rStd">$5.20</span></div>
+    <div class="row"><span id="rAdsLbl">Offsite Ads fee (15%, capped at $100)</span><span id="rAds">$7.50</span></div>
+    <div class="row total"><span>Total Etsy fees on this order</span><span id="rTotal">$12.70</span></div>
+    <div class="row"><span>Left after Etsy fees, before your costs</span><span class="keep" id="rKeep">$37.30</span></div>
+  </div>
+  <p>For quantity, product cost, carrier cost and break-even price with and without an ad click, use the full calculator:</p>
+  <a class="cta" href="/#calculator">Open the Etsy fee calculator</a>
+  <p class="note">Rates last checked 2026-12-07 against Etsy's published fee pages, including <a href="https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work?segment=selling" target="_blank" rel="noopener">How Etsy's Offsite Ads Work</a>. Payment processing here is the US rate (3% + $0.25); it differs outside the US. Worked sale prices: <a href="/etsy-fees-on-a-20-dollar-item">Etsy fees on a $20 item</a> and <a href="/etsy-fees-on-a-50-dollar-item">Etsy fees on a $50 item</a>.</p>
+</article>
+
+<section style="margin-top:36px">
+  <h2>Frequently asked questions</h2>
+  <details open><summary>How much is the Etsy Offsite Ads fee, 12% or 15%?</summary><p>Shops that made less than $10,000 in revenue in any consecutive 365-day period pay 15% on orders attributed to an Offsite Ad and can opt out. Shops that made $10,000 or more in revenue in any consecutive 365-day period pay a discounted 12% and must participate for the life of the shop. Either way the fee is capped at $100 per order.</p></details>
+  <details><summary>When is the Etsy Offsite Ads fee charged?</summary><p>Only when a shopper clicks one of your Offsite Ads — ads Etsy places for your listings on sites like Google and social media — and buys from your shop within 30 days of that click. No ad click, no ad fee: ordinary sales pay only the standard fees. The fee is a percentage of the full order total, item price plus shipping charged.</p></details>
+  <details><summary>How does the $100 Offsite Ads cap work?</summary><p>The Offsite Ads fee never exceeds $100 on a single order. At 15% the cap starts to bite on order totals above $666.67; at 12% above $833.33. On a $1,000 order the uncapped fee would be $150 at 15% or $120 at 12%, but you pay $100 either way.</p></details>
+  <details><summary>Can I opt out of Etsy Offsite Ads?</summary><p>Only while your shop has made less than $10,000 in revenue in any consecutive 365-day period. Once a shop crosses $10,000 in any consecutive 365-day period, Offsite Ads becomes required for the life of the shop at the 12% rate — there is no opting back out.</p></details>
+</section>
+
+<footer>
+  <div class="footlogo"><img src="/assets/icon.png" alt="Etsy Fee Calculator — a handmade market stall awning" width="64" height="64"></div>
+  <p>Etsy Fee Calculator — a free tool for Etsy sellers. Not affiliated with or endorsed by Etsy, Inc. Figures are estimates from Etsy's published fee rates, last checked 2026-12-07; Etsy can change its fees at any time. This is not financial or tax advice.</p>
+  <p style="margin-top:8px">Maintained by the maker of this calculator — the rates are re-checked every month against Etsy's published fee pages. Last checked 2026-12-07.</p>
+  <p style="margin-top:8px">More free tools from the same maker: <a href="https://concrete-calculator-eta.vercel.app/">Concrete Calculator</a> &mdash; work out how much concrete, how many bags, and what it costs &middot; <a href="https://llms-txt-generator-bice.vercel.app/">llms.txt Generator</a> &mdash; build an llms.txt file for your website &middot; <a href="https://gravel-calculator-ebon.vercel.app/">Gravel Calculator</a> &mdash; how many tons, yards and bags of gravel you need &middot; <a href="https://whatnot-fee-calculator-one.vercel.app/">Whatnot Fee Calculator</a> &mdash; what you keep after Whatnot commission and processing &middot; <a href="https://youtube-monetization-checker-jet.vercel.app/">YouTube Monetization Checker</a> &mdash; check if your channel is eligible for monetization &middot; <a href="https://stripe-fee-calculator.vercel.app/">Stripe Fee Calculator</a> &mdash; what Stripe takes and what you keep per transaction.</p>
+  <p style="margin-top:8px"><a href="/">Etsy Fee Calculator</a> &middot; <a href="/etsy-fees-on-a-20-dollar-item">Etsy fees on a $20 item</a> &middot; <a href="/etsy-fees-on-a-50-dollar-item">Etsy fees on a $50 item</a> &middot; <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> &middot; <a href="/privacy">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+</footer>
+
+</div>
+<script>
+function r2(n) { return Math.round((Math.abs(n) + 1e-9) * 100) / 100 * (n < 0 ? -1 : 1); }
+function money(n) { return "$" + r2(n).toFixed(2); }
+function calc() {
+  var total = Math.max(0, parseFloat(document.getElementById("total").value) || 0);
+  var rate = parseFloat(document.getElementById("rate").value) || 15;
+  var std = r2(r2(0.065 * total) + 0.20 + r2(0.03 * total + 0.25));
+  var ads = Math.min(100, r2(rate / 100 * total));
+  document.getElementById("rStd").textContent = money(std);
+  document.getElementById("rAdsLbl").textContent = "Offsite Ads fee (" + rate + "%, capped at $100)";
+  document.getElementById("rAds").textContent = money(ads);
+  document.getElementById("rTotal").textContent = money(std + ads);
+  document.getElementById("rKeep").textContent = money(total - std - ads);
+}
+["total", "rate"].forEach(function (id) {
+  ["input", "change"].forEach(function (ev) {
+    document.getElementById(id).addEventListener(ev, function () {
+      if (typeof gtag === "function" && !window.__gaCalcSent) { window.__gaCalcSent = true; try { gtag("event", "calculate"); } catch (e) {} }
+      calc();
+    });
+  });
+});
+calc();
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("a") : null;
+  if (!a || !a.href) return;
+  try {
+    var u = new URL(a.href);
+    if (u.hostname !== window.location.hostname && typeof gtag === "function") {
+      gtag("event", "outbound_click", { link_url: a.href });
+    }
+  } catch (err) {}
+});
+</script>
+</body>
+</html>
