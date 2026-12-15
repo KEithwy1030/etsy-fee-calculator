@@ -5,3 +5,4 @@
 - Transaction fee 6.5% (price + shipping) · Listing fee $0.20/item · Payment processing 3% + $0.25/order · Offsite Ads 15%/12% (capped $100)
 - Rates last checked 2026-12-07: https://etsy-fee-calculator-two.vercel.app/
 - Also on this site: fee table, worked $30 example, FAQ, fee change log
+- Etsy fees on a $20 item ($10/$20/$50/$100 fee and keep tables, with Offsite Ads): https://etsy-fee-calculator-two.vercel.app/etsy-fees-on-a-20-dollar-item
