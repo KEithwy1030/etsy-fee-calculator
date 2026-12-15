@@ -6,7 +6,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const SITE = 'etsy-fee-calculator-two.vercel.app';
 
 export const config = {
-  matcher: ['/', '/index.html', '/llms.txt', '/robots.txt', '/sitemap.xml'],
+  matcher: ['/', '/index.html', '/llms.txt', '/robots.txt', '/sitemap.xml', '/etsy-fees-on-a-20-dollar-item', '/etsy-fees-on-a-50-dollar-item', '/etsy-offsite-ads-fee'],
 };
 
 export default function middleware(request, event) {
