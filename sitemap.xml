@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://etsy-fee-calculator-two.vercel.app/</loc>
+    <loc>https://etsy-fee-calculator-six.vercel.app/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://etsy-fee-calculator-two.vercel.app/etsy-fees-on-a-20-dollar-item</loc>
+    <loc>https://etsy-fee-calculator-six.vercel.app/etsy-fees-on-a-20-dollar-item</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://etsy-fee-calculator-two.vercel.app/etsy-fees-on-a-50-dollar-item</loc>
+    <loc>https://etsy-fee-calculator-six.vercel.app/etsy-fees-on-a-50-dollar-item</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://etsy-fee-calculator-two.vercel.app/etsy-offsite-ads-fee</loc>
+    <loc>https://etsy-fee-calculator-six.vercel.app/etsy-offsite-ads-fee</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
