@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ETTGWM1H8Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ETTGWM1H8Z');
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etsy Fees for Digital Products — $1.40 on a $10 Download (2026)</title>
+<meta name="description" content="Digital downloads pay the same Etsy fees as physical items: on a $10 download Etsy takes $1.40 ($0.65 transaction fee, $0.20 listing fee, $0.55 payment processing) and you keep $8.60. Tables for $5-$30 downloads, with Offsite Ads.">
+<link rel="canonical" href="https://etsy-fee-calculator-six.vercel.app/etsy-fees-for-digital-products">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Etsy Fees for Digital Products — $1.40 on a $10 Download">
+<meta property="og:description" content="What Etsy takes from a digital download sale, fee by fee, at $5, $10, $15, $20 and $30, including Offsite Ads.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://etsy-fee-calculator-six.vercel.app/etsy-fees-for-digital-products">
+<meta property="og:image" content="https://etsy-fee-calculator-six.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How much does Etsy take from a $10 digital download?", "acceptedAnswer": { "@type": "Answer", "text": "On a $10 digital download with no Offsite Ads, Etsy takes $1.40 in total: a $0.65 transaction fee (6.5%), a $0.20 listing fee and $0.55 payment processing (3% + $0.25, US). That leaves $8.60 after Etsy fees. There is no shipping charged on a download, so the percentage fees apply to the price alone." } },
+    { "@type": "Question", "name": "Are Etsy fees lower for digital products?", "acceptedAnswer": { "@type": "Answer", "text": "No. Digital downloads pay the same listing fee ($0.20), transaction fee (6.5%) and payment processing (3% + $0.25 in the US) as physical items. The difference is on your side: no shipping charged means no shipping in the fee base, and no carrier or materials cost comes out of what you keep." } },
+    { "@type": "Question", "name": "How much does Etsy take from a $5 digital download?", "acceptedAnswer": { "@type": "Answer", "text": "On a $5 download Etsy takes $0.93: a $0.33 transaction fee, a $0.20 listing fee and $0.40 payment processing, leaving $4.07. The fixed $0.45 ($0.20 listing plus the $0.25 in payment processing) is why low-priced downloads lose a larger share: 18.6% at $5 against 11.0% at $30." } }
+  ]
+}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF5EC; --clay: #C96F4A; --clay-deep: #B25F3E;
+    --clay-soft: rgba(201, 111, 74, 0.4); --clay-faint: rgba(201, 111, 74, 0.18);
+    --green: #4C6444; --ink: #3B2F2A; --muted: #8A7A6E; --paper: #FFFDF8;
+    --cream-line: rgba(250, 245, 236, 0.55);
+  }
+  body { font-family: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.65; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+  a { color: var(--clay); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 14px; border-bottom: 2px dashed var(--clay-soft); }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; display: block; }
+  .brand span { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--ink); line-height: 1.15; }
+  .navlinks { display: flex; gap: 18px; }
+  .navlinks a { font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
+  .navlinks a:hover { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+  .signboard { margin-top: 30px; background: var(--clay); border-radius: 20px; padding: 32px 26px 28px; text-align: center; position: relative; }
+  .signboard::before { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--cream-line); border-radius: 13px; pointer-events: none; }
+  .signboard h1 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 2rem; line-height: 1.2; color: var(--cream); }
+  .answer { text-align: center; font-size: 1.12rem; max-width: 760px; margin: 22px auto 0; }
+  .answer strong { color: var(--green); }
+  .card { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 24px 22px; margin-top: 28px; }
+  h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 10px; }
+  .card p { font-size: 0.97rem; }
+  .card p + p { margin-top: 10px; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+  th, td { text-align: right; padding: 9px 8px; vertical-align: top; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 0.92rem; border-bottom: 2px solid var(--clay); }
+  td { border-bottom: 1px dashed var(--clay-soft); }
+  tr.hl td { background: var(--cream); font-weight: 700; }
+  td.keep { color: var(--green); font-weight: 700; }
+  .note { font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+  .cta { display: inline-block; margin-top: 14px; padding: 12px 22px; font-weight: 700; color: var(--cream); background: var(--clay); border-radius: 20px; text-decoration: none; }
+  .cta:hover { background: var(--clay-deep); }
+  .calcgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .calcgrid label { font-weight: 700; font-size: 0.9rem; display: block; }
+  .calcgrid input, .calcgrid select { width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--cream); border: 2px dashed var(--clay-soft); border-radius: 20px; }
+  .receipt { border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; font-size: 0.97rem; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .receipt .row.total { font-weight: 700; border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; }
+  .receipt .keep { color: var(--green); font-weight: 700; }
+  details { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 16px 18px; margin-top: 12px; }
+  summary { font-family: "Fraunces", Georgia, serif; font-weight: 600; cursor: pointer; }
+  details p { margin-top: 8px; }
+  footer { margin-top: 48px; padding-top: 26px; border-top: 2px dashed var(--clay-soft); text-align: center; font-size: 0.85rem; color: var(--muted); }
+  .footlogo img { width: 64px; height: 64px; display: block; margin: 0 auto 14px; }
+  @media (max-width: 640px) {
+    .signboard h1 { font-size: 1.55rem; }
+    .navlinks { display: none; }
+    .card { padding-left: 16px; padding-right: 16px; }
+    .calcgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+<nav class="topbar">
+  <a class="brand" href="/">
+    <img src="/assets/icon.png" alt="" width="40" height="40">
+    <span>Etsy Fee Calculator</span>
+  </a>
+  <div class="navlinks">
+    <a href="/#calculator">Calculator</a>
+    <a href="/#fees">Fee table</a>
+    <a href="/#example">Example</a>
+    <a href="/#faq">FAQ</a>
+  </div>
+</nav>
+
+<header class="signboard">
+  <h1>Etsy Fees for Digital Products</h1>
+</header>
+<p class="answer">A digital download pays the same Etsy fees as a physical item. On a $10 download Etsy takes <strong>$1.40</strong> and you keep <strong>$8.60</strong> — a $0.65 transaction fee (6.5%), a $0.20 listing fee, and $0.55 payment processing (3% + $0.25). No shipping is charged on a download, so the percentage fees apply to the price alone. US Etsy Payments rates, one item per order, no Offsite Ads.</p>
+
+<article class="card">
+  <h2>The $10 download, line by line</h2>
+  <p>Every fee line is rounded to the cent, and the total is the sum of the rounded lines — a pocket calculator reproduces every number on this page.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Fee</th><th>Rate</th><th>Worked out</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr><td>Transaction fee</td><td>6.5%</td><td>6.5% &times; $10.00</td><td>$0.65</td></tr>
+      <tr><td>Listing fee</td><td>$0.20 / item</td><td>1 item &times; $0.20</td><td>$0.20</td></tr>
+      <tr><td>Payment processing (US)</td><td>3% + $0.25 / order</td><td>3% &times; $10.00 + $0.25</td><td>$0.55</td></tr>
+      <tr class="hl"><td>Total Etsy fees</td><td>14.0% of the price</td><td>$0.65 + $0.20 + $0.55</td><td>$1.40</td></tr>
+      <tr><td>You keep, after Etsy fees</td><td></td><td>$10.00 &minus; $1.40</td><td class="keep">$8.60</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">For a download, &ldquo;you keep&rdquo; is close to profit: there is no carrier bill and no materials cost per sale. What still comes out is your time, software and any ads you run yourself.</p>
+</article>
+
+<article class="card">
+  <h2>Five download prices, same fee stack</h2>
+  <p>The fixed $0.45 in every sale ($0.20 listing fee plus the $0.25 inside payment processing) is why cheap downloads lose the largest share. The listing fee is charged again on each sale of the listing, so it is a per-sale cost, not a one-off.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Download price</th><th>Transaction fee<br>6.5%</th><th>Listing fee</th><th>Payment processing<br>3% + $0.25</th><th>Total fees</th><th>Fees as % of price</th><th>You keep</th></tr></thead>
+    <tbody>
+      <tr><td>$5.00</td><td>$0.33</td><td>$0.20</td><td>$0.40</td><td>$0.93</td><td>18.6%</td><td class="keep">$4.07</td></tr>
+      <tr class="hl"><td>$10.00</td><td>$0.65</td><td>$0.20</td><td>$0.55</td><td>$1.40</td><td>14.0%</td><td class="keep">$8.60</td></tr>
+      <tr><td>$15.00</td><td>$0.98</td><td>$0.20</td><td>$0.70</td><td>$1.88</td><td>12.5%</td><td class="keep">$13.12</td></tr>
+      <tr><td>$20.00</td><td>$1.30</td><td>$0.20</td><td>$0.85</td><td>$2.35</td><td>11.8%</td><td class="keep">$17.65</td></tr>
+      <tr><td>$30.00</td><td>$1.95</td><td>$0.20</td><td>$1.15</td><td>$3.30</td><td>11.0%</td><td class="keep">$26.70</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Bundling is the lever this table points at: three $5 downloads sold separately pay $0.93 three times ($2.79 in fees, $12.21 kept), while one $15 bundle pays $1.88 once ($13.12 kept) — $0.91 more kept on the same $15 of sales, before any discount you offer on the bundle.</p>
+</article>
+
+<article class="card">
+  <h2>When an ad brought the download sale</h2>
+  <p>Offsite Ads applies to digital products too. On a $10 download the ad fee is $1.50 at the 15% rate or $1.20 at 12%, on top of the standard $1.40 — total fees of $2.90 or $2.60, leaving $7.10 or $7.40. How the fee is triggered, and when the $100 per-order cap bites, is worked through on the <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> page.</p>
+</article>
+
+<article class="card">
+  <h2>Try your own numbers</h2>
+  <p>Start from a $10 download and change the price — the receipt below uses the same rates and the same rounded-line arithmetic as the tables above. Leave shipping charged at $0 for a download.</p>
+  <div class="calcgrid">
+    <label>Item price ($)<input id="price" type="number" min="0" step="0.01" value="10"></label>
+    <label>Shipping charged to buyer ($)<input id="ship" type="number" min="0" step="0.01" value="0"></label>
+    <label>Quantity (items)<input id="qty" type="number" min="1" step="1" value="1"></label>
+  </div>
+  <div class="receipt" aria-live="polite">
+    <div class="row"><span>Buyer pays (price &times; quantity + shipping charged)</span><span id="rBuyer">$10.00</span></div>
+    <div class="row"><span>Transaction fee (6.5%)</span><span id="rTxn">$0.65</span></div>
+    <div class="row"><span>Listing fee (quantity &times; $0.20)</span><span id="rList">$0.20</span></div>
+    <div class="row"><span>Payment processing (3% + $0.25 per order)</span><span id="rPay">$0.55</span></div>
+    <div class="row total"><span>Total Etsy fees</span><span id="rTotal">$1.40</span></div>
+    <div class="row"><span>Left after Etsy fees, before your costs</span><span class="keep" id="rKeep">$8.60</span></div>
+  </div>
+  <p>For product cost, profit margin and break-even price as well, use the full calculator:</p>
+  <a class="cta" href="/#calculator">Open the Etsy fee calculator</a>
+  <p class="note">Rates last checked 2026-12-07 against Etsy's published fee pages. These are US Etsy Payments rates — payment processing differs outside the US (for example 4% + &pound;0.20 in the UK), and small regulatory fees may apply in some countries. Full rate table and sources are on the <a href="/#fees">calculator page</a>. Selling physical items? See <a href="/etsy-fees-on-a-20-dollar-item">Etsy fees on a $20 item</a>, <a href="/etsy-fees-on-a-50-dollar-item">Etsy fees on a $50 item</a> and <a href="/etsy-fees-on-a-100-dollar-item">Etsy fees on a $100 item</a>.</p>
+</article>
+
+<section style="margin-top:36px">
+  <h2>Frequently asked questions</h2>
+  <details open><summary>How much does Etsy take from a $10 digital download?</summary><p>On a $10 digital download with no Offsite Ads, Etsy takes $1.40 in total: a $0.65 transaction fee (6.5%), a $0.20 listing fee and $0.55 payment processing (3% + $0.25, US). That leaves $8.60 after Etsy fees. There is no shipping charged on a download, so the percentage fees apply to the price alone.</p></details>
+  <details><summary>Are Etsy fees lower for digital products?</summary><p>No. Digital downloads pay the same listing fee ($0.20), transaction fee (6.5%) and payment processing (3% + $0.25 in the US) as physical items. The difference is on your side: no shipping charged means no shipping in the fee base, and no carrier or materials cost comes out of what you keep.</p></details>
+  <details><summary>How much does Etsy take from a $5 digital download?</summary><p>On a $5 download Etsy takes $0.93: a $0.33 transaction fee, a $0.20 listing fee and $0.40 payment processing, leaving $4.07. The fixed $0.45 ($0.20 listing plus the $0.25 in payment processing) is why low-priced downloads lose a larger share: 18.6% at $5 against 11.0% at $30.</p></details>
+</section>
+
+<footer>
+  <div class="footlogo"><img src="/assets/icon.png" alt="Etsy Fee Calculator — a handmade market stall awning" width="64" height="64"></div>
+  <p>Etsy Fee Calculator — a free tool for Etsy sellers. Not affiliated with or endorsed by Etsy, Inc. Figures are estimates from Etsy's published fee rates, last checked 2026-12-07; Etsy can change its fees at any time. This is not financial or tax advice.</p>
+  <p style="margin-top:8px">Maintained by the maker of this calculator — the rates are re-checked every month against Etsy's published fee pages. Last checked 2026-12-07.</p>
+  <p style="margin-top:8px">More free tools from the same maker: <a href="https://whatnot-fee-calculator-fawn.vercel.app/">Whatnot Fee Calculator</a> &mdash; what you keep after Whatnot commission and processing &middot; <a href="https://stripe-fee-calculator-six.vercel.app/">Stripe Fee Calculator</a> &mdash; what Stripe takes and what you keep per transaction.</p>
+  <p style="margin-top:8px"><a href="/">Etsy Fee Calculator</a> &middot; <a href="/etsy-fees-on-a-20-dollar-item">Etsy fees on a $20 item</a> &middot; <a href="/etsy-fees-on-a-50-dollar-item">Etsy fees on a $50 item</a> &middot; <a href="/etsy-fees-on-a-100-dollar-item">Etsy fees on a $100 item</a> &middot; <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> &middot; <a href="/etsy-fees-for-digital-products">Etsy fees for digital products</a> &middot; <a href="/privacy">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p>
+</footer>
+
+</div>
+<script>
+function r2(n) { return Math.round((Math.abs(n) + 1e-9) * 100) / 100 * (n < 0 ? -1 : 1); }
+function money(n) { return "$" + r2(n).toFixed(2); }
+function calc() {
+  var price = Math.max(0, parseFloat(document.getElementById("price").value) || 0);
+  var ship = Math.max(0, parseFloat(document.getElementById("ship").value) || 0);
+  var qty = Math.max(1, Math.round(parseFloat(document.getElementById("qty").value) || 1));
+  var buyer = r2(price * qty + ship);
+  var txn = r2(0.065 * buyer);
+  var list = r2(0.20 * qty);
+  var pay = r2(0.03 * buyer + 0.25);
+  var total = r2(txn + list + pay);
+  document.getElementById("rBuyer").textContent = money(buyer);
+  document.getElementById("rTxn").textContent = money(txn);
+  document.getElementById("rList").textContent = money(list);
+  document.getElementById("rPay").textContent = money(pay);
+  document.getElementById("rTotal").textContent = money(total);
+  document.getElementById("rKeep").textContent = money(buyer - total);
+}
+["price", "ship", "qty"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", function () {
+    if (typeof gtag === "function" && !window.__gaCalcSent) { window.__gaCalcSent = true; try { gtag("event", "calculate"); } catch (e) {} }
+    calc();
+  });
+});
+calc();
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("a") : null;
+  if (!a || !a.href) return;
+  try {
+    var u = new URL(a.href);
+    if (u.hostname !== window.location.hostname && typeof gtag === "function") {
+      gtag("event", "outbound_click", { link_url: a.href });
+    }
+  } catch (err) {}
+});
+</script>
+</body>
+</html>
