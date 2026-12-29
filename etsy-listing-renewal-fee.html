@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ETTGWM1H8Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ETTGWM1H8Z');</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etsy Listing Renewal Fee — $0.20 Every 4 Months, $0.60 a Year (2026)</title>
+<meta name="description" content="Etsy's listing renewal fee is $0.20 per listing every 4 months, so an unsold listing on auto-renew costs $0.60 a year. 100 listings cost $60 a year before anything sells. Multi-quantity sales add $0.20 per extra unit.">
+<link rel="canonical" href="https://etsy-fee-calculator-six.vercel.app/etsy-listing-renewal-fee">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Etsy Listing Renewal Fee — $0.20 Every 4 Months">
+<meta property="og:description" content="An unsold listing costs $0.60 a year on auto-renew; 100 listings cost $60 a year. When each $0.20 is charged, with a calculator.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://etsy-fee-calculator-six.vercel.app/etsy-listing-renewal-fee">
+<meta property="og:image" content="https://etsy-fee-calculator-six.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much is Etsy's listing renewal fee?","acceptedAnswer":{"@type":"Answer","text":"$0.20 per listing. A listing lasts 4 months; when it expires and auto-renews, another $0.20 is charged and the 4-month period starts over. An unsold listing on auto-renew therefore costs $0.60 a year, and 100 unsold listings cost $60 a year."}},
+{"@type":"Question","name":"Does Etsy charge a renewal fee when an item sells?","acceptedAnswer":{"@type":"Answer","text":"For multi-quantity listings, yes: $0.20 for each additional quantity sold. The first unit is covered by the listing fee already paid. A listing of 10 that sells all 10 pays $0.20 to list plus $1.80 for the other 9 units, $2.00 in total, which is $0.20 per unit sold."}},
+{"@type":"Question","name":"Can I avoid the Etsy renewal fee?","acceptedAnswer":{"@type":"Answer","text":"You can switch a listing to manual renewal so it expires instead of renewing, which stops the $0.20 every 4 months for listings that are not selling. The fee itself cannot be avoided while a listing stays live: every live listing pays $0.20 per 4 months, and every unit sold carries $0.20 of listing fee."}}]}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF5EC; --clay: #C96F4A; --clay-deep: #B25F3E;
+    --clay-soft: rgba(201, 111, 74, 0.4); --clay-faint: rgba(201, 111, 74, 0.18);
+    --green: #4C6444; --ink: #3B2F2A; --muted: #8A7A6E; --paper: #FFFDF8;
+    --cream-line: rgba(250, 245, 236, 0.55);
+  }
+  body { font-family: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.65; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+  a { color: var(--clay); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 14px; border-bottom: 2px dashed var(--clay-soft); }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; display: block; }
+  .brand span { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--ink); line-height: 1.15; }
+  .navlinks { display: flex; gap: 18px; }
+  .navlinks a { font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
+  .navlinks a:hover { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+  .signboard { margin-top: 30px; background: var(--clay); border-radius: 20px; padding: 32px 26px 28px; text-align: center; position: relative; }
+  .signboard::before { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--cream-line); border-radius: 13px; pointer-events: none; }
+  .signboard h1 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 2rem; line-height: 1.2; color: var(--cream); }
+  .answer { text-align: center; font-size: 1.12rem; max-width: 760px; margin: 22px auto 0; }
+  .answer strong { color: var(--green); }
+  .card { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 24px 22px; margin-top: 28px; }
+  h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 10px; }
+  .card p { font-size: 0.97rem; }
+  .card p + p { margin-top: 10px; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+  th, td { text-align: right; padding: 9px 8px; vertical-align: top; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 0.92rem; border-bottom: 2px solid var(--clay); }
+  td { border-bottom: 1px dashed var(--clay-soft); }
+  tr.hl td { background: var(--cream); font-weight: 700; }
+  td.keep { color: var(--green); font-weight: 700; }
+  .note { font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+  .cta { display: inline-block; margin-top: 14px; padding: 12px 22px; font-weight: 700; color: var(--cream); background: var(--clay); border-radius: 20px; text-decoration: none; }
+  .cta:hover { background: var(--clay-deep); }
+  .calcgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .calcgrid label { font-weight: 700; font-size: 0.9rem; display: block; }
+  .calcgrid input, .calcgrid select { width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--cream); border: 2px dashed var(--clay-soft); border-radius: 20px; }
+  .receipt { border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; font-size: 0.97rem; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .receipt .row.total { font-weight: 700; border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; }
+  .receipt .keep { color: var(--green); font-weight: 700; }
+  details { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 16px 18px; margin-top: 12px; }
+  summary { font-family: "Fraunces", Georgia, serif; font-weight: 600; cursor: pointer; }
+  details p { margin-top: 8px; }
+  footer { margin-top: 48px; padding-top: 26px; border-top: 2px dashed var(--clay-soft); text-align: center; font-size: 0.85rem; color: var(--muted); }
+  .footlogo img { width: 64px; height: 64px; display: block; margin: 0 auto 14px; }
+  @media (max-width: 640px) {
+    .signboard h1 { font-size: 1.55rem; }
+    .navlinks { display: none; }
+    .card { padding-left: 16px; padding-right: 16px; }
+    .calcgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body><div class="wrap" id="top">
+<nav class="topbar"><a class="brand" href="/"><img src="/assets/icon.png" alt="" width="40" height="40"><span>Etsy Fee Calculator</span></a>
+<div class="navlinks"><a href="/#calculator">Calculator</a><a href="/#fees">Fee table</a><a href="/#example">Example</a><a href="/#faq">FAQ</a></div></nav>
+<header class="signboard"><h1>Etsy Listing Renewal Fee</h1></header>
+<p class="answer">The renewal fee is <strong>$0.20 per listing, every 4 months</strong>. A listing that never sells costs <strong>$0.60 a year</strong> on auto-renew — so 100 live listings cost <strong>$60 a year</strong> before anything sells. When units sell from a multi-quantity listing, Etsy charges another $0.20 for each additional unit.</p>
+
+<article class="card"><h2>When each $0.20 is charged</h2>
+<div class="tablewrap"><table><thead><tr><th>Event</th><th>Fee</th><th>What happens</th></tr></thead><tbody>
+<tr><td>You publish a listing</td><td>$0.20</td><td>Charged whether or not it sells; listing stays live 4 months</td></tr>
+<tr class="hl"><td>It expires and auto-renews</td><td>$0.20</td><td>Another 4 months starts; owed sold or not</td></tr>
+<tr><td>A unit sells, quantity remains</td><td>$0.20</td><td>Listing auto-renews so it stays for sale</td></tr>
+<tr><td>Several units sell in one order</td><td>$0.20 / extra unit</td><td>First unit already covered; 3 in one order = $0.40 extra</td></tr>
+</tbody></table></div>
+<p class="note">Editing a listing is free. The listing fee is set in US dollars and converted to your payment account currency where that applies.</p></article>
+
+<article class="card"><h2>What a shop full of listings costs a year</h2>
+<div class="tablewrap"><table><thead><tr><th>Live listings</th><th>Per 4 months</th><th>Per year, unsold</th><th>Per month equivalent</th></tr></thead><tbody>
+<tr><td>10 listings</td><td>$2.00</td><td>$6.00</td><td>$0.50</td></tr>
+<tr><td>50 listings</td><td>$10.00</td><td>$30.00</td><td>$2.50</td></tr>
+<tr class="hl"><td>100 listings</td><td>$20.00</td><td>$60.00</td><td>$5.00</td></tr>
+<tr><td>200 listings</td><td>$40.00</td><td>$120.00</td><td>$10.00</td></tr>
+</tbody></table></div>
+<p>That is the cost of shelf space. It is small per listing and real in aggregate: a 200-listing shop that sells nothing still pays $120 a year. Switching listings that have not sold in 4 months to manual renewal stops their clock — they expire instead of renewing — while listings that sell keep auto-renew so they never drop out of the shop by accident.</p></article>
+
+<article class="card"><h2>Selling does not dodge it: $0.20 per unit</h2>
+<p>List a quantity of 10 and you pay $0.20 up front, not $2.00. As units sell, Etsy collects the rest: if all 10 sell, you pay another $1.80 ($0.20 &times; 9 additional units), $2.00 total — exactly $0.20 per unit sold. The same $0.20 sits inside every sale on the other guide pages: on a <a href="/etsy-fees-for-digital-products">$10 digital download</a> it is part of the $1.40 total fees that leave $8.60, and on a <a href="/etsy-fees-on-a-100-dollar-item">$100 item</a> part of the $9.95 that leaves $90.05. On cheap items it weighs most: on a $5 download the $0.20 is part of why fees reach 18.6% of the price.</p></article>
+
+<article class="card"><h2>Try your own numbers</h2>
+<p>How many live listings you keep, and how many extra units you expect to sell from multi-quantity listings in a year.</p>
+<div class="calcgrid">
+<label>Live listings<input id="listings" type="number" min="0" step="1" value="100"></label>
+<label>Extra units sold per year<input id="units" type="number" min="0" step="1" value="0"></label>
+</div>
+<div class="receipt" aria-live="polite">
+<div class="row"><span>Renewals per 4 months</span><span id="r4">$20.00</span></div>
+<div class="row"><span>Renewals per year if unsold</span><span id="rYear">$60.00</span></div>
+<div class="row"><span>Multi-quantity fees per year</span><span id="rUnits">$0.00</span></div>
+<div class="row total"><span>Listing fees per year, roughly</span><span id="rTotal">$60.00</span></div>
+</div>
+<p>For the full per-sale picture — transaction fee, payment processing, Offsite Ads, profit and break-even price:</p>
+<a class="cta" href="/#calculator">Open the Etsy fee calculator</a>
+<p class="note">Rates last checked 2026-12-07 against Etsy's published fee pages. See also <a href="/etsy-fees-on-shipping">Etsy fees on shipping</a>, <a href="/etsy-break-even-price">Etsy break-even price</a>, <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> and <a href="/etsy-fees-on-a-50-dollar-item">Etsy fees on a $50 item</a>.</p></article>
+
+<section style="margin-top:36px"><h2>Frequently asked questions</h2>
+<details open><summary>How much is Etsy's listing renewal fee?</summary><p>$0.20 per listing. A listing lasts 4 months; when it expires and auto-renews, another $0.20 is charged and the 4-month period starts over. An unsold listing on auto-renew therefore costs $0.60 a year, and 100 unsold listings cost $60 a year.</p></details>
+<details><summary>Does Etsy charge a renewal fee when an item sells?</summary><p>For multi-quantity listings, yes: $0.20 for each additional quantity sold. The first unit is covered by the listing fee already paid. A listing of 10 that sells all 10 pays $0.20 to list plus $1.80 for the other 9 units, $2.00 in total, which is $0.20 per unit sold.</p></details>
+<details><summary>Can I avoid the Etsy renewal fee?</summary><p>You can switch a listing to manual renewal so it expires instead of renewing, which stops the $0.20 every 4 months for listings that are not selling. The fee itself cannot be avoided while a listing stays live: every live listing pays $0.20 per 4 months, and every unit sold carries $0.20 of listing fee.</p></details>
+</section>
+<footer><div class="footlogo"><img src="/assets/icon.png" alt="Etsy Fee Calculator — a handmade market stall awning" width="64" height="64"></div>
+<p>Etsy Fee Calculator — a free tool for Etsy sellers. Not affiliated with or endorsed by Etsy, Inc. Figures are estimates from Etsy's published fee rates, last checked 2026-12-07; Etsy can change its fees at any time. This is not financial or tax advice.</p>
+<p style="margin-top:8px">Maintained by the maker of this calculator — the rates are re-checked every month against Etsy's published fee pages. Last checked 2026-12-07.</p>
+<p style="margin-top:8px"><a href="/">Etsy Fee Calculator</a> &middot; <a href="/etsy-fees-on-a-20-dollar-item">Etsy fees on a $20 item</a> &middot; <a href="/etsy-fees-on-a-50-dollar-item">Etsy fees on a $50 item</a> &middot; <a href="/etsy-fees-on-a-100-dollar-item">Etsy fees on a $100 item</a> &middot; <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> &middot; <a href="/etsy-fees-for-digital-products">Etsy fees for digital products</a> &middot; <a href="/etsy-break-even-price">Etsy break-even price</a> &middot; <a href="/etsy-fees-on-shipping">Etsy fees on shipping</a> &middot; <a href="/etsy-listing-renewal-fee">Etsy listing renewal fee</a> &middot; <a href="/privacy">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p></footer>
+</div>
+<script>
+function money(n){return "$"+n.toFixed(2);}
+function calc(){
+ var l=Math.max(0,parseFloat(document.getElementById("listings").value)||0);
+ var u=Math.max(0,parseFloat(document.getElementById("units").value)||0);
+ document.getElementById("r4").textContent=money(l*0.20);
+ document.getElementById("rYear").textContent=money(l*0.60);
+ document.getElementById("rUnits").textContent=money(u*0.20);
+ document.getElementById("rTotal").textContent=money(l*0.60+u*0.20);
+}
+["listings","units"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){if(typeof gtag==="function"&&!window.__gaCalcSent){window.__gaCalcSent=true;try{gtag("event","calculate");}catch(e){}}calc();});});
+calc();
+</script></body></html>
