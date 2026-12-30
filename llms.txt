@@ -13,3 +13,4 @@
 - Etsy break-even price (charge $55.74 to keep $50; formula (keep + $0.45) / 0.905, Offsite Ads variants): https://etsy-fee-calculator-six.vercel.app/etsy-break-even-price
 - Etsy fees on shipping (yes: 6.5% + 3% apply to price plus shipping charged; $50 + $10 shipping = $6.15 fees, $53.85 kept): https://etsy-fee-calculator-six.vercel.app/etsy-fees-on-shipping
 - Etsy listing renewal fee ($0.20 every 4 months, $0.60 a year unsold; 100 listings $60 a year; $0.20 per extra unit sold): https://etsy-fee-calculator-six.vercel.app/etsy-listing-renewal-fee
+- What percentage does Etsy take (9.5% of price + shipping plus $0.45 fixed; 18.6% on $5, 14.0% on $10, 10.4% on $50, 9.95% on $100; Offsite Ads variants): https://etsy-fee-calculator-six.vercel.app/etsy-fee-percentage
