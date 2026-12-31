@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ETTGWM1H8Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ETTGWM1H8Z');</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Much Do Etsy Ads Cost? $1 a Day Minimum, $17.50 per Order at 35¢ Clicks (2026)</title>
+<meta name="description" content="Etsy Ads start at $1 a day (new shops cap at $25 a day) and you pay per click. What that really costs: $30-$750 per 30 days by budget, and $17.50 of ads per order at $0.35 clicks with 2 orders per 100 clicks.">
+<link rel="canonical" href="https://etsy-fee-calculator-six.vercel.app/etsy-ads-cost">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="How Much Do Etsy Ads Cost?">
+<meta property="og:description" content="$1 a day minimum, pay per click: budget tables, ad cost per order, and the break-even math before you turn ads on.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://etsy-fee-calculator-six.vercel.app/etsy-ads-cost">
+<meta property="og:image" content="https://etsy-fee-calculator-six.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much do Etsy Ads cost per day?", "acceptedAnswer": {"@type": "Answer", "text": "You set the daily budget: the minimum is $1 a day and every shop starts with a $25 maximum daily budget, recalculated weekly. You pay per click, not per view, and Etsy says you never spend more than your daily budget. At the minimum, a 30-day month costs at most $30; at $5 a day, at most $150."}}, {"@type": "Question", "name": "How much does one Etsy Ads order really cost?", "acceptedAnswer": {"@type": "Answer", "text": "Divide your cost per click by the share of clicks that buy. At $0.35 a click and 2 orders per 100 clicks, one order costs $17.50 in ads. At 1 order per 100 clicks it costs $35.00; at $0.60 a click and 2 per 100, $30.00. Etsy does not publish an average click price, so use your own campaign numbers."}}, {"@type": "Question", "name": "Are Etsy Ads worth it for a small shop?", "acceptedAnswer": {"@type": "Answer", "text": "Only if your profit per sale before ads is higher than the ad cost of one order. If a sale leaves $20 of profit before ads and clicks cost $0.35 with 2 orders per 100 clicks ($17.50 per order), ads roughly break even. If profit per sale is $10, the same clicks lose money on every order."}}, {"@type": "Question", "name": "What is the difference between Etsy Ads and Offsite Ads?", "acceptedAnswer": {"@type": "Answer", "text": "Etsy Ads are pay-per-click ads inside Etsy search, funded by a daily budget you control (minimum $1 a day). Offsite Ads are ads Etsy runs on other sites; you pay 15% of the order total when one leads to a sale (12% once your shop has passed $10,000 in a year, capped at $100 per order), with no daily budget."}}]}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF5EC; --clay: #C96F4A; --clay-deep: #B25F3E;
+    --clay-soft: rgba(201, 111, 74, 0.4); --clay-faint: rgba(201, 111, 74, 0.18);
+    --green: #4C6444; --ink: #3B2F2A; --muted: #8A7A6E; --paper: #FFFDF8;
+    --cream-line: rgba(250, 245, 236, 0.55);
+  }
+  body { font-family: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.65; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+  a { color: var(--clay); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 14px; border-bottom: 2px dashed var(--clay-soft); }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; display: block; }
+  .brand span { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--ink); line-height: 1.15; }
+  .navlinks { display: flex; gap: 18px; }
+  .navlinks a { font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
+  .navlinks a:hover { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+  .signboard { margin-top: 30px; background: var(--clay); border-radius: 20px; padding: 32px 26px 28px; text-align: center; position: relative; }
+  .signboard::before { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--cream-line); border-radius: 13px; pointer-events: none; }
+  .signboard h1 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 2rem; line-height: 1.2; color: var(--cream); }
+  .answer { text-align: center; font-size: 1.12rem; max-width: 760px; margin: 22px auto 0; }
+  .answer strong { color: var(--green); }
+  .card { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 24px 22px; margin-top: 28px; }
+  h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 10px; }
+  .card p { font-size: 0.97rem; }
+  .card p + p { margin-top: 10px; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+  th, td { text-align: right; padding: 9px 8px; vertical-align: top; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 0.92rem; border-bottom: 2px solid var(--clay); }
+  td { border-bottom: 1px dashed var(--clay-soft); }
+  tr.hl td { background: var(--cream); font-weight: 700; }
+  td.keep { color: var(--green); font-weight: 700; }
+  .note { font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+  .cta { display: inline-block; margin-top: 14px; padding: 12px 22px; font-weight: 700; color: var(--cream); background: var(--clay); border-radius: 20px; text-decoration: none; }
+  .cta:hover { background: var(--clay-deep); }
+  .calcgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .calcgrid label { font-weight: 700; font-size: 0.9rem; display: block; }
+  .calcgrid input, .calcgrid select { width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--cream); border: 2px dashed var(--clay-soft); border-radius: 20px; }
+  .receipt { border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; font-size: 0.97rem; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .receipt .row.total { font-weight: 700; border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; }
+  .receipt .keep { color: var(--green); font-weight: 700; }
+  details { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 16px 18px; margin-top: 12px; }
+  summary { font-family: "Fraunces", Georgia, serif; font-weight: 600; cursor: pointer; }
+  details p { margin-top: 8px; }
+  footer { margin-top: 48px; padding-top: 26px; border-top: 2px dashed var(--clay-soft); text-align: center; font-size: 0.85rem; color: var(--muted); }
+  .footlogo img { width: 64px; height: 64px; display: block; margin: 0 auto 14px; }
+  @media (max-width: 640px) {
+    .signboard h1 { font-size: 1.55rem; }
+    .navlinks { display: none; }
+    .card { padding-left: 16px; padding-right: 16px; }
+    .calcgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body><div class="wrap" id="top">
+<nav class="topbar"><a class="brand" href="/"><img src="/assets/icon.png" alt="" width="40" height="40"><span>Etsy Fee Calculator</span></a>
+<div class="navlinks"><a href="/#calculator">Calculator</a><a href="/#fees">Fee table</a><a href="/#example">Example</a><a href="/#faq">FAQ</a></div></nav>
+<header class="signboard"><h1>How Much Do Etsy Ads Cost?</h1></header>
+<p class="answer">You choose the daily budget: <strong>minimum $1 a day</strong>, and every shop starts with a <strong>$25 maximum</strong> daily budget. You pay <strong>per click, not per view</strong>, and never more than your daily budget. So a month of Etsy Ads costs at most <strong>$30 at $1 a day, $150 at $5 a day, $750 at $25 a day</strong> — but the number that decides whether ads pay is the ad cost of one order: at $0.35 a click and 2 orders per 100 clicks, that is <strong>$17.50 per order</strong>.</p>
+
+<article class="card"><h2>The rules, in one table</h2>
+<div class="tablewrap"><table><thead><tr><th>Setting</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Minimum daily budget</td><td>$1 a day, changeable any time</td></tr>
+<tr><td>Maximum daily budget</td><td>Every shop starts at $25 a day; Etsy recalculates it weekly from recent spend</td></tr>
+<tr class="hl"><td>What you pay for</td><td>Clicks only — views are free. Etsy sets the click price; you choose budget and listings</td></tr>
+<tr><td>Billing</td><td>Clicks are totalled each day and charged to your payment account the next day</td></tr>
+<tr><td>New shops</td><td>Wait 15 days before the first campaign</td></tr>
+</tbody></table></div>
+<p class="note">Budget and billing rules from Etsy&rsquo;s Help Center guide to setting up and managing an Etsy Ads campaign, checked 2026-12-31. Etsy does not publish an average cost per click — the click prices below are worked examples, not Etsy figures.</p></article>
+
+<article class="card"><h2>What each daily budget costs over 30 days</h2>
+<div class="tablewrap"><table><thead><tr><th>Daily budget</th><th>Max spend, 30 days</th><th>Clicks at $0.35</th><th>Orders to break even*</th></tr></thead><tbody>
+<tr><td>$1 a day</td><td>$30</td><td>86</td><td>1.5</td></tr>
+<tr><td>$3 a day</td><td>$90</td><td>257</td><td>4.5</td></tr>
+<tr class="hl"><td>$5 a day</td><td>$150</td><td>429</td><td>7.5</td></tr>
+<tr><td>$10 a day</td><td>$300</td><td>857</td><td>15</td></tr>
+<tr><td>$25 a day</td><td>$750</td><td>2,143</td><td>37.5</td></tr>
+</tbody></table></div>
+<p class="note">*Orders needed if each sale leaves $20 of profit before ads (after Etsy fees and your costs). Halve the profit per sale and you need twice as many orders. A $1-a-day test buys about 86 clicks a month at $0.35 — one order more or less swings the result, so it tells you little.</p></article>
+
+<article class="card"><h2>The real cost: ads per order</h2>
+<p>Divide the click price by the share of clicks that buy. This is the number to compare against your profit per sale:</p>
+<div class="tablewrap"><table><thead><tr><th>Cost per click</th><th>1 order / 100 clicks</th><th>2 orders / 100 clicks</th><th>3 orders / 100 clicks</th></tr></thead><tbody>
+<tr><td>$0.20</td><td>$20.00 per order</td><td>$10.00 per order</td><td>$6.67 per order</td></tr>
+<tr class="hl"><td>$0.35</td><td>$35.00 per order</td><td>$17.50 per order</td><td>$11.67 per order</td></tr>
+<tr><td>$0.60</td><td>$60.00 per order</td><td>$30.00 per order</td><td>$20.00 per order</td></tr>
+</tbody></table></div>
+<p class="note">Turned around: at 2 orders per 100 clicks, the most you can pay per click is $0.20 if a sale leaves $10 before ads, $0.40 if it leaves $20, and $0.60 if it leaves $30. Above that, every ad order loses money no matter the budget.</p></article>
+
+<article class="card"><h2>Try your own numbers</h2>
+<p>Your daily budget, your click price, how many clicks buy, and your profit per sale before ads.</p>
+<div class="calcgrid">
+<label>Daily budget ($)<input id="budget" type="number" min="0" step="0.01" value="5"></label>
+<label>Cost per click ($)<input id="cpc" type="number" min="0" step="0.01" value="0.35"></label>
+<label>Orders per 100 clicks<input id="conv" type="number" min="0" step="0.1" value="2"></label>
+<label>Profit per sale before ads ($)<input id="profit" type="number" min="0" step="0.01" value="20"></label>
+</div>
+<div class="receipt" aria-live="polite">
+<div class="row"><span>Max spend, 30 days</span><span id="rSpend">$150.00</span></div>
+<div class="row"><span>Clicks bought</span><span id="rClicks">429</span></div>
+<div class="row"><span>Orders expected</span><span id="rOrders">8.6</span></div>
+<div class="row"><span>Ad cost per order</span><span id="rCpo">$17.50</span></div>
+<div class="row total"><span>Net after ads, 30 days</span><span class="keep" id="rNet">$21.43</span></div>
+</div>
+<p>Not sure of your profit per sale? Work it out from the fees first:</p>
+<a class="cta" href="/#calculator">Open the Etsy fee calculator</a>
+<p class="note">See also <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> (the 15%/12% kind), <a href="/etsy-fee-percentage">what percentage Etsy takes</a> and <a href="/etsy-break-even-price">Etsy break-even price</a>.</p></article>
+
+<article class="card"><h2>Etsy Ads vs Offsite Ads</h2>
+<div class="tablewrap"><table><thead><tr><th></th><th>Etsy Ads</th><th>Offsite Ads</th></tr></thead><tbody>
+<tr><td>Where</td><td>Inside Etsy search and pages</td><td>Other sites (search engines, social)</td></tr>
+<tr><td>You pay</td><td>Per click, from your daily budget</td><td>15% of the order (12% over $10,000/year), capped at $100</td></tr>
+<tr><td>Budget control</td><td>Yours: $1-$25 a day to start</td><td>None — Etsy decides; opt-out only under $10,000/year</td></tr>
+<tr><td>Sale required</td><td>No — clicks cost money either way</td><td>Yes — fee only on attributed orders</td></tr>
+</tbody></table></div></article>
+
+<article class="card"><h2>Questions</h2>
+<h3>How much do Etsy Ads cost per day?</h3><p>You set the daily budget: the minimum is $1 a day and every shop starts with a $25 maximum daily budget, recalculated weekly. You pay per click, not per view, and Etsy says you never spend more than your daily budget. At the minimum, a 30-day month costs at most $30; at $5 a day, at most $150.</p>
+<h3>How much does one Etsy Ads order really cost?</h3><p>Divide your cost per click by the share of clicks that buy. At $0.35 a click and 2 orders per 100 clicks, one order costs $17.50 in ads. At 1 order per 100 clicks it costs $35.00; at $0.60 a click and 2 per 100, $30.00. Etsy does not publish an average click price, so use your own campaign numbers.</p>
+<h3>Are Etsy Ads worth it for a small shop?</h3><p>Only if your profit per sale before ads is higher than the ad cost of one order. If a sale leaves $20 of profit before ads and clicks cost $0.35 with 2 orders per 100 clicks ($17.50 per order), ads roughly break even. If profit per sale is $10, the same clicks lose money on every order.</p>
+<h3>What is the difference between Etsy Ads and Offsite Ads?</h3><p>Etsy Ads are pay-per-click ads inside Etsy search, funded by a daily budget you control (minimum $1 a day). Offsite Ads are ads Etsy runs on other sites; you pay 15% of the order total when one leads to a sale (12% once your shop has passed $10,000 in a year, capped at $100 per order), with no daily budget.</p>
+</article>
+
+<footer><div class="footmark"><img src="/assets/icon.png" alt="" width="64" height="64"></div>
+<p>Etsy Fee Calculator — a free tool for Etsy sellers. Not affiliated with or endorsed by Etsy, Inc. Etsy Ads budget rules checked 2026-12-31 against Etsy&rsquo;s Help Center; fee rates last checked 2026-12-07. Etsy can change its fees and ad rules at any time. This is not financial or tax advice.</p>
+<p style="margin-top:8px">Maintained by the maker of this calculator — the rates are re-checked every month against Etsy&rsquo;s published fee pages. Last checked 2026-12-07.</p>
+<p style="margin-top:8px"><a href="/">Etsy Fee Calculator</a> &middot; <a href="/etsy-ads-cost">How much do Etsy Ads cost</a> &middot; <a href="/etsy-fee-percentage">What percentage does Etsy take</a> &middot; <a href="/etsy-fees-on-a-20-dollar-item">Etsy fees on a $20 item</a> &middot; <a href="/etsy-fees-on-a-50-dollar-item">Etsy fees on a $50 item</a> &middot; <a href="/etsy-fees-on-a-100-dollar-item">Etsy fees on a $100 item</a> &middot; <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> &middot; <a href="/etsy-fees-for-digital-products">Etsy fees for digital products</a> &middot; <a href="/etsy-break-even-price">Etsy break-even price</a> &middot; <a href="/etsy-fees-on-shipping">Etsy fees on shipping</a> &middot; <a href="/etsy-listing-renewal-fee">Etsy listing renewal fee</a> &middot; <a href="/privacy">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p></footer>
+</div>
+<script>
+function money(n){return "$"+n.toFixed(2);}
+function calc(){
+ var b=Math.max(0,parseFloat(document.getElementById("budget").value)||0);
+ var cpc=Math.max(0,parseFloat(document.getElementById("cpc").value)||0);
+ var conv=Math.max(0,parseFloat(document.getElementById("conv").value)||0)/100;
+ var profit=parseFloat(document.getElementById("profit").value)||0;
+ var spend=b*30, clicks=cpc>0?spend/cpc:0, orders=clicks*conv;
+ document.getElementById("rSpend").textContent=money(spend);
+ document.getElementById("rClicks").textContent=Math.round(clicks).toLocaleString("en-US");
+ document.getElementById("rOrders").textContent=orders.toFixed(1);
+ document.getElementById("rCpo").textContent=orders>0?money(spend/orders):"—";
+ document.getElementById("rNet").textContent=money(orders*profit-spend);
+}
+["budget","cpc","conv","profit"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){if(typeof gtag==="function"&&!window.__gaCalcSent){window.__gaCalcSent=true;try{gtag("event","calculate");}catch(e){}}calc();});});
+calc();
+</script></body></html>
