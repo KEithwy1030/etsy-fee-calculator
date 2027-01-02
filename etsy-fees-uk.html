@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ETTGWM1H8Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ETTGWM1H8Z');</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etsy Fees UK: £7.02 on a £50 Sale With VAT on Fees (2027)</title>
+<meta name="description" content="UK Etsy sellers pay 6.5% transaction, 4% + 20p payment processing, a 0.48% regulatory fee and about 16p listing — plus 20% VAT on the fees without a VAT number. Worked £10/£25/£50/£100 sales and a free calculator.">
+<link rel="canonical" href="https://etsy-fee-calculator-six.vercel.app/etsy-fees-uk">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Etsy Fees UK, With VAT on Fees">
+<meta property="og:description" content="£7.02 of fees on a £50 sale without a VAT number, £5.85 with one. Every UK fee layer, worked examples, free calculator.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://etsy-fee-calculator-six.vercel.app/etsy-fees-uk">
+<meta property="og:image" content="https://etsy-fee-calculator-six.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What fees does a UK Etsy seller pay on a sale?", "acceptedAnswer": {"@type": "Answer", "text": "A $0.20 listing fee (about 16p), a 6.5% transaction fee on item price plus postage, payment processing at 4% plus 20p, and a 0.48% regulatory operating fee. If Etsy has no VAT number for you, 20% VAT is added on top of those fees. On a £50 sale that is £7.02 in total, leaving £42.98."}}, {"@type": "Question", "name": "Does Etsy charge VAT on its fees in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you have not given Etsy a VAT number: 20% VAT is added to Etsy's fees, so the 6.5% transaction fee effectively costs 7.8%. It is VAT on Etsy's charges, not on your sales, so it applies even if your shop is not VAT-registered. Adding a VAT number stops it."}}, {"@type": "Question", "name": "How much do I keep from a £50 Etsy sale in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "Without a VAT number on file: £42.98, after £7.02 of fees including VAT on fees (14.0% of the sale). With a VAT number: £44.15, after £5.85 of fees. To keep £50 after fees you need to charge £58.09 without a VAT number, or £56.58 with one."}}, {"@type": "Question", "name": "Are Etsy fees higher in the UK than the US?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. UK payment processing is 4% plus 20p against 3% plus $0.25 in the US, UK shops pay an extra 0.48% regulatory operating fee, and VAT on fees can add 20% on top. A £100 sale leaves £86.39 without a VAT number; a $100 US sale leaves $90.05."}}]}
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF5EC; --clay: #C96F4A; --clay-deep: #B25F3E;
+    --clay-soft: rgba(201, 111, 74, 0.4); --clay-faint: rgba(201, 111, 74, 0.18);
+    --green: #4C6444; --ink: #3B2F2A; --muted: #8A7A6E; --paper: #FFFDF8;
+    --cream-line: rgba(250, 245, 236, 0.55);
+  }
+  body { font-family: "Karla", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--cream); line-height: 1.65; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+  a { color: var(--clay); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0 14px; border-bottom: 2px dashed var(--clay-soft); }
+  .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .brand img { width: 40px; height: 40px; display: block; }
+  .brand span { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.2rem; color: var(--ink); line-height: 1.15; }
+  .navlinks { display: flex; gap: 18px; }
+  .navlinks a { font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
+  .navlinks a:hover { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+  .signboard { margin-top: 30px; background: var(--clay); border-radius: 20px; padding: 32px 26px 28px; text-align: center; position: relative; }
+  .signboard::before { content: ""; position: absolute; inset: 9px; border: 2px dashed var(--cream-line); border-radius: 13px; pointer-events: none; }
+  .signboard h1 { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 2rem; line-height: 1.2; color: var(--cream); }
+  .answer { text-align: center; font-size: 1.12rem; max-width: 760px; margin: 22px auto 0; }
+  .answer strong { color: var(--green); }
+  .card { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 24px 22px; margin-top: 28px; }
+  h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.3rem; margin-bottom: 10px; }
+  .card p { font-size: 0.97rem; }
+  .card p + p { margin-top: 10px; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 560px; }
+  th, td { text-align: right; padding: 9px 8px; vertical-align: top; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; }
+  th { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 0.92rem; border-bottom: 2px solid var(--clay); }
+  td { border-bottom: 1px dashed var(--clay-soft); }
+  tr.hl td { background: var(--cream); font-weight: 700; }
+  td.keep { color: var(--green); font-weight: 700; }
+  .note { font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+  .cta { display: inline-block; margin-top: 14px; padding: 12px 22px; font-weight: 700; color: var(--cream); background: var(--clay); border-radius: 20px; text-decoration: none; }
+  .cta:hover { background: var(--clay-deep); }
+  .calcgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .calcgrid label { font-weight: 700; font-size: 0.9rem; display: block; }
+  .calcgrid input, .calcgrid select { width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; color: var(--ink); background: var(--cream); border: 2px dashed var(--clay-soft); border-radius: 20px; }
+  .receipt { border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; font-size: 0.97rem; }
+  .receipt .row { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+  .receipt .row.total { font-weight: 700; border-top: 2px dashed var(--clay-soft); margin-top: 6px; padding-top: 10px; }
+  .receipt .keep { color: var(--green); font-weight: 700; }
+  details { background: var(--paper); border: 2px dashed var(--clay-soft); border-radius: 20px; padding: 16px 18px; margin-top: 12px; }
+  summary { font-family: "Fraunces", Georgia, serif; font-weight: 600; cursor: pointer; }
+  details p { margin-top: 8px; }
+  footer { margin-top: 48px; padding-top: 26px; border-top: 2px dashed var(--clay-soft); text-align: center; font-size: 0.85rem; color: var(--muted); }
+  .footlogo img { width: 64px; height: 64px; display: block; margin: 0 auto 14px; }
+  @media (max-width: 640px) {
+    .signboard h1 { font-size: 1.55rem; }
+    .navlinks { display: none; }
+    .card { padding-left: 16px; padding-right: 16px; }
+    .calcgrid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body><div class="wrap" id="top">
+<nav class="topbar"><a class="brand" href="/"><img src="/assets/icon.png" alt="" width="40" height="40"><span>Etsy Fee Calculator</span></a>
+<div class="navlinks"><a href="/#calculator">Calculator</a><a href="/#fees">Fee table</a><a href="/#example">Example</a><a href="/#faq">FAQ</a></div></nav>
+<header class="signboard"><h1>Etsy Fees for UK Sellers</h1></header>
+<p class="answer">A UK shop pays five layers: <strong>6.5% transaction fee</strong>, <strong>4% + 20p payment processing</strong>, a <strong>0.48% regulatory operating fee</strong>, the <strong>$0.20 listing fee (about 16p)</strong> — and, if Etsy has no VAT number for you, <strong>20% VAT on top of the fees themselves</strong>. On a £50 sale that is <strong>£7.02 of fees, leaving £42.98</strong> (14.0%). With a VAT number on file the same sale costs £5.85 and leaves £44.15.</p>
+
+<article class="card"><h2>Every UK fee layer</h2>
+<div class="tablewrap"><table><thead><tr><th>Fee</th><th>UK rate</th><th>Charged on</th></tr></thead><tbody>
+<tr><td>Listing fee</td><td>$0.20 (about 16p)</td><td>Each listing published or renewed</td></tr>
+<tr><td>Transaction fee</td><td>6.5%</td><td>Item price + postage + gift wrap</td></tr>
+<tr><td>Payment processing</td><td>4% + 20p</td><td>Whole order total, postage included</td></tr>
+<tr><td>Regulatory operating fee</td><td>0.48%</td><td>Item price + postage + gift wrap</td></tr>
+<tr class="hl"><td>VAT on fees</td><td>20%</td><td>All the fees above, if Etsy has no VAT number for you</td></tr>
+<tr><td>Offsite Ads (only on ad sales)</td><td>15% / 12%</td><td>Order total, when an Etsy ad brought the sale</td></tr>
+</tbody></table></div>
+<p class="note">Rates from Etsy&rsquo;s published fee pages for UK shops, checked 2027-01-02. The listing fee is priced in US dollars, so the pence move with the exchange rate; 16p is used below. Percentages are charged on postage too — free postage does not dodge them, it just moves the cost into your price.</p></article>
+
+<article class="card"><h2>What you keep: £10, £25, £50 and £100 sales</h2>
+<div class="tablewrap"><table><thead><tr><th>Sale (no postage charged)</th><th>Fees before VAT</th><th>VAT on fees (20%)</th><th>Total fees</th><th>You keep</th></tr></thead><tbody>
+<tr><td>£10</td><td>£1.46</td><td>£0.29</td><td>£1.75 (17.5%)</td><td class="keep">£8.25</td></tr>
+<tr><td>£25</td><td>£3.11</td><td>£0.62</td><td>£3.73 (14.9%)</td><td class="keep">£21.27</td></tr>
+<tr class="hl"><td>£50</td><td>£5.85</td><td>£1.17</td><td>£7.02 (14.0%)</td><td class="keep">£42.98</td></tr>
+<tr><td>£100</td><td>£11.34</td><td>£2.27</td><td>£13.61 (13.6%)</td><td class="keep">£86.39</td></tr>
+</tbody></table></div>
+<p class="note">With postage: a £25 item with £3.99 postage (£28.99 total) pays £4.25 in fees including VAT on fees. The fixed 16p + 20p is why cheap items lose the biggest share — 17.5% at £10 against 13.6% at £100.</p></article>
+
+<article class="card"><h2>The VAT-on-fees trap</h2>
+<p>This is VAT on <em>Etsy&rsquo;s charges</em>, not on your sales. Most small UK shops are not VAT-registered (registration is compulsory over £90,000 of taxable turnover), so Etsy adds 20% to every fee and you cannot claim it back. In effect the 6.5% transaction fee costs 7.8%, processing 4% costs 4.8%, and a 15% Offsite Ads fee costs 18%.</p>
+<p>Add a VAT number to your Etsy account and the VAT on fees stops (you account for it under the reverse charge instead). On £50 sales that is worth £1.17 a sale — but registering also means charging VAT on what you sell, so it is a business decision, not a fee trick.</p>
+<p class="note">Pricing around it: to keep £50 after fees, charge <strong>£58.09</strong> without a VAT number or <strong>£56.58</strong> with one — before your materials, postage cost and time.</p></article>
+
+<article class="card"><h2>Try your own sale</h2>
+<p>Item price, postage you charge, and whether Etsy has your VAT number.</p>
+<div class="calcgrid">
+<label>Item price (£)<input id="price" type="number" min="0" step="0.01" value="50"></label>
+<label>Postage charged (£)<input id="postage" type="number" min="0" step="0.01" value="0"></label>
+<label>VAT number on file?<select id="vatnum"><option value="no" selected>No — VAT added to fees</option><option value="yes">Yes — no VAT on fees</option></select></label>
+</div>
+<div class="receipt" aria-live="polite">
+<div class="row"><span>Listing fee (about)</span><span id="rList">£0.16</span></div>
+<div class="row"><span>Transaction fee 6.5%</span><span id="rTrans">£3.25</span></div>
+<div class="row"><span>Payment processing 4% + 20p</span><span id="rProc">£2.20</span></div>
+<div class="row"><span>Regulatory fee 0.48%</span><span id="rReg">£0.24</span></div>
+<div class="row"><span>VAT on fees 20%</span><span id="rVat">£1.17</span></div>
+<div class="row total"><span>Total fees</span><span id="rTotal">£7.02</span></div>
+<div class="row total"><span>You keep (before your costs)</span><span class="keep" id="rKeep">£42.98</span></div>
+</div>
+<p>Selling in dollars, or want Offsite Ads and break-even pricing in the same view?</p>
+<a class="cta" href="/#calculator">Open the Etsy fee calculator</a>
+<p class="note">See also <a href="/etsy-fee-percentage">what percentage Etsy takes</a>, <a href="/etsy-break-even-price">Etsy break-even price</a> and <a href="/etsy-ads-cost">how much Etsy Ads cost</a>.</p></article>
+
+<article class="card"><h2>UK vs US: why American fee guides undershoot</h2>
+<div class="tablewrap"><table><thead><tr><th></th><th>UK shop</th><th>US shop</th></tr></thead><tbody>
+<tr><td>Payment processing</td><td>4% + 20p</td><td>3% + $0.25</td></tr>
+<tr><td>Regulatory operating fee</td><td>0.48%</td><td>None</td></tr>
+<tr><td>Tax on fees</td><td>20% VAT without a VAT number</td><td>None</td></tr>
+<tr class="hl"><td>Kept from a 100 sale</td><td>£86.39 (no VAT number)</td><td>$90.05</td></tr>
+</tbody></table></div>
+<p class="note">Same 6.5% transaction fee and $0.20 listing fee in both countries. If your shop lists in dollars but your bank account is in pounds, Etsy also charges 2.5% to convert the money — listing in pounds avoids that layer.</p></article>
+
+<article class="card"><h2>Questions</h2>
+<h3>What fees does a UK Etsy seller pay on a sale?</h3><p>A $0.20 listing fee (about 16p), a 6.5% transaction fee on item price plus postage, payment processing at 4% plus 20p, and a 0.48% regulatory operating fee. If Etsy has no VAT number for you, 20% VAT is added on top of those fees. On a £50 sale that is £7.02 in total, leaving £42.98.</p>
+<h3>Does Etsy charge VAT on its fees in the UK?</h3><p>Yes, if you have not given Etsy a VAT number: 20% VAT is added to Etsy&rsquo;s fees, so the 6.5% transaction fee effectively costs 7.8%. It is VAT on Etsy&rsquo;s charges, not on your sales, so it applies even if your shop is not VAT-registered. Adding a VAT number stops it.</p>
+<h3>How much do I keep from a £50 Etsy sale in the UK?</h3><p>Without a VAT number on file: £42.98, after £7.02 of fees including VAT on fees (14.0% of the sale). With a VAT number: £44.15, after £5.85 of fees. To keep £50 after fees you need to charge £58.09 without a VAT number, or £56.58 with one.</p>
+<h3>Are Etsy fees higher in the UK than the US?</h3><p>Yes. UK payment processing is 4% plus 20p against 3% plus $0.25 in the US, UK shops pay an extra 0.48% regulatory operating fee, and VAT on fees can add 20% on top. A £100 sale leaves £86.39 without a VAT number; a $100 US sale leaves $90.05.</p>
+</article>
+
+<footer><div class="footmark"><img src="/assets/icon.png" alt="" width="64" height="64"></div>
+<p>Etsy Fee Calculator — a free tool for Etsy sellers. Not affiliated with or endorsed by Etsy, Inc. UK fee rates checked 2027-01-02 against Etsy&rsquo;s published fee pages; the $0.20 listing fee is shown as about 16p and moves with the exchange rate. Etsy can change its fees at any time. This is not financial or tax advice.</p>
+<p style="margin-top:8px">Maintained by the maker of this calculator — the rates are re-checked every month against Etsy&rsquo;s published fee pages. Last checked 2027-01-02.</p>
+<p style="margin-top:8px"><a href="/">Etsy Fee Calculator</a> &middot; <a href="/etsy-fees-uk">Etsy fees UK</a> &middot; <a href="/etsy-ads-cost">How much do Etsy Ads cost</a> &middot; <a href="/etsy-fee-percentage">What percentage does Etsy take</a> &middot; <a href="/etsy-fees-on-a-20-dollar-item">Etsy fees on a $20 item</a> &middot; <a href="/etsy-fees-on-a-50-dollar-item">Etsy fees on a $50 item</a> &middot; <a href="/etsy-fees-on-a-100-dollar-item">Etsy fees on a $100 item</a> &middot; <a href="/etsy-offsite-ads-fee">Etsy Offsite Ads fee</a> &middot; <a href="/etsy-fees-for-digital-products">Etsy fees for digital products</a> &middot; <a href="/etsy-break-even-price">Etsy break-even price</a> &middot; <a href="/etsy-fees-on-shipping">Etsy fees on shipping</a> &middot; <a href="/etsy-listing-renewal-fee">Etsy listing renewal fee</a> &middot; <a href="/privacy">Privacy</a> &middot; Contact: <a href="mailto:hugo@kaimomedia.com">hugo@kaimomedia.com</a></p></footer>
+</div>
+<script>
+function gbp(n){return "£"+n.toFixed(2);}
+function calc(){
+ var price=Math.max(0,parseFloat(document.getElementById("price").value)||0);
+ var postage=Math.max(0,parseFloat(document.getElementById("postage").value)||0);
+ var total=price+postage;
+ var listing=0.16, trans=total*0.065, proc=total*0.04+0.20, reg=total*0.0048;
+ var sub=listing+trans+proc+reg;
+ var vat=document.getElementById("vatnum").value==="yes"?0:sub*0.20;
+ var fees=sub+vat;
+ document.getElementById("rList").textContent=gbp(listing);
+ document.getElementById("rTrans").textContent=gbp(trans);
+ document.getElementById("rProc").textContent=gbp(proc);
+ document.getElementById("rReg").textContent=gbp(reg);
+ document.getElementById("rVat").textContent=gbp(vat);
+ document.getElementById("rTotal").textContent=gbp(fees);
+ document.getElementById("rKeep").textContent=gbp(total-fees);
+}
+["price","postage","vatnum"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){if(typeof gtag==="function"&&!window.__gaCalcSent){window.__gaCalcSent=true;try{gtag("event","calculate");}catch(e){}}calc();});});
+calc();
+</script></body></html>
